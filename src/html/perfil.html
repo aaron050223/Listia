@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil de usuario | Listia</title>
+    <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+
+    <aside class="header-principal">
+        <img src="../../../assets/logo.svg" alt="Logo" class="header-logo">
+        <nav class="menu-nav">
+            <a href="index.html" class="menu-link">Menú Principal</a>
+            <a href="stock.html" class="menu-link">Stock</a>
+            <a href="pedidos.html" class="menu-link">Pedidos</a>
+            <a href="caja.html" class="menu-link">Caja</a>
+            <a href="perfil.html" class="menu-link activo">Perfil de usuario</a>
+        </nav>
+    </aside>
+
+    <main class="contenedor-principal">
+        <header class="cabecera-pagina">
+            <h1 class="cabecera-titulo">Perfil de usuario</h1>
+            <p class="cabecera-fecha" id="fecha-jornada">Jornada de hoy • 23 de julio</p>
+        </header>
+
+        <section class="form-card">
+            <form id="form-perfil" novalidate>
+                <div class="campo-grupo">
+                    <input type="text" id="input-nombre" class="campo-input" placeholder="Nombre..." required>
+                    <p class="campo-error"></p>
+                </div>
+                <div class="campo-grupo">
+                    <input type="email" id="input-email" class="campo-input" placeholder="Correo electrónico..." required>
+                    <p class="campo-error"></p>
+                </div>
+                <div class="campo-grupo">
+                    <input type="password" id="input-password" class="campo-input" placeholder="Contraseña..." minlength="8" required>
+                    <p class="campo-error"></p>
+                </div>
+                <div class="campo-grupo">
+                    <input type="password" id="input-password-repeat" class="campo-input" placeholder="Repite la contraseña..." required>
+                    <p class="campo-error"></p>
+                </div>
+                <div class="campo-grupo">
+                    <input type="date" id="input-fecha" class="campo-input" required>
+                    <p class="campo-error"></p>
+                </div>
+                <label class="campo-checkbox">
+                    <input type="checkbox" id="input-terminos" name="terminos" required>
+                    He leído y acepto
+                    <p class="campo-error"></p>
+                </label>
+                <button type="submit" class="boton-principal">Continuar</button>
+            </form>
+        </section>
+
+        <h2 class="section-divider-title">Usuarios registrados</h2>
+        <section id="lista-usuarios" class="form-card">
+            <article class="history-row">
+                <span>Manuel Rivas (manuel.rivas@listia.es) • Nac: 2002-05-14</span>
+                <div class="usuario-acciones">
+                    <button type="button" data-id="1" class="btn-editar">Editar</button>
+                    <button type="button" data-id="1" class="btn-borrar">Borrar</button>
+                </div>
+            </article>
+            <article class="history-row">
+                <span>Laura Gómez (laura.gomez@listia.es) • Nac: 1999-11-03</span>
+                <div class="usuario-acciones">
+                    <button type="button" data-id="2" class="btn-editar">Editar</button>
+                    <button type="button" data-id="2" class="btn-borrar">Borrar</button>
+                </div>
+            </article>
+        </section>
+    </main>
+</body>
+
+</html>
