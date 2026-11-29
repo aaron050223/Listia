@@ -1,0 +1,54 @@
+body {
+  font-family: "Inter", Arial, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  background-color: #E4E6EB;
+  display: grid;
+  grid-template-columns: 20rem 1fr;
+}
+
+.contenedor-principal {
+  padding: 2rem 3rem;
+  max-width: 1200px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.header-principal {
+  background-color: #202330;
+  color: #FFFFFF;
+  padding: 2rem 1.5rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 10rem;
+}
+.header-principal .menu-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.header-principal .menu-link {
+  color: #FFFFFF;
+  text-decoration: none;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.header-principal .menu-link.activo {
+  background-color: #5C6275;
+  color: #FFFFFF;
+}
+.header-principal .menu-link.activo:hover {
+  background-color: #F1F3F5;
+  color: #212529;
+}
+.header-principal .menu-link:not(.activo):hover {
+  margin-left: 1rem;
+  color: #5C6275;
+}
+
+/*# sourceMappingURL=main.css.map */
