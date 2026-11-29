@@ -11,7 +11,6 @@ export const pintarProductosPorCategoria = (categorias, productos) => {
         const tituloCabecera = document.createElement('h2')
         tituloCabecera.classList.add('tarjeta-titulo')
         const spanCabecera = document.createElement('span')
-
         seccion.classList = 'tarjeta'
         cabecera.classList = 'tarjeta-header'
 
@@ -24,9 +23,11 @@ export const pintarProductosPorCategoria = (categorias, productos) => {
         lista.classList = 'lista-productos'
 
         let contadorProducto = 0
+        let contadorProductosCantidad = 0
         productos.forEach((producto => {
             if (producto.categoriaId === categoria.id) {
                 contadorProducto++
+                contadorProductosCantidad = contadorProductosCantidad + producto.stock
 
                 const productoLi = document.createElement('li')
                 productoLi.classList = 'product-item'
@@ -48,7 +49,7 @@ export const pintarProductosPorCategoria = (categorias, productos) => {
                 lista.appendChild(productoLi)
             }
         }))
-        spanCabecera.textContent = ` (${contadorProducto} productos)`
+        spanCabecera.textContent = ` (${contadorProducto} productos) (${contadorProductosCantidad} productos en stock)`
 
         seccion.appendChild(cabecera)
         seccion.appendChild(lista)

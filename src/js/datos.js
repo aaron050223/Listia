@@ -125,6 +125,13 @@ export const productos = [
         categoriaId: 3,
         stock: 6,
         stockMinimo: 2,
+    },
+    {
+        id: 18,
+        nombre: 'Aquarius Melocotón',
+        categoriaId: 1,
+        stock: 3,
+        stockMinimo: 2,
     }
 ];
 
