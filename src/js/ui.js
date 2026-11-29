@@ -299,6 +299,10 @@ export const listenerPedido = () => {
     const pedidos = document.querySelector('#pedidos-hoy')
     pedidos.addEventListener('click', e => {
         const pedidoTitulo = e.target.closest('.order-card')
+
+        // Para arreglar el fallo del closest comentado en clase
+        if (!pedidoTitulo) return;
+
         const pedidoId = pedidoTitulo.dataset.id;
         mostrarInfoPedido(pedidoId);
     })
