@@ -1,0 +1,45 @@
+@use '../settings/semanticos' as var;
+
+
+.header-principal {
+    background-color: var.$color-primary;
+    color: var.$color-on-primary;
+    padding: 2rem 1.5rem;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction:column;
+    gap: 10rem;
+
+    .menu-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .menu-link {
+        color: var.$color-on-primary;
+        text-decoration: none;
+        padding: 0.75rem 1rem;
+        border-radius: 0.5rem;
+
+        transition: background-color 0.25s ease, color 0.25s ease;
+
+        &.activo {
+            background-color: var.$color-secondary;
+            color: var.$color-on-secondary;
+            &:hover {
+                background-color: var.$color-surface;
+                color: var.$color-on-surface;
+            }
+        }
+
+        &:not(.activo):hover {
+            margin-left: 1rem;
+            color: var.$color-secondary;
+        }
+    }
+}

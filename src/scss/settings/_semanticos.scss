@@ -1,0 +1,21 @@
+@use 'primitivos' as p;
+
+$color-primary:            p.$azul-pizarra-700;
+$color-on-primary:         p.$gris-0;
+$color-secondary:          p.$azul-pizarra-500;
+$color-on-secondary:       p.$gris-0;
+$form-app:                 p.$gris-100;
+$form-app-text:            p.$gris-600;
+$color-letter:             p.$azul-pizarra-700;
+$color-button:             p.$azul-pizarra-700;
+$color-surface:            p.$gris-100;
+$color-surface-hover:      p.$gris-200;
+$color-on-surface:         p.$gris-900;
+$color-on-surface-variant: p.$gris-700;
+$color-error:              p.$rojo-300;
+$color-on-error:           p.$rojo-500;
+$color-success:            p.$verde-300;
+$color-on-success:         p.$verde-500;
+$color-warning:            p.$amarillo-200;
+$color-on-warning:         p.$amarillo-500;
+$background:               p.$azul-pizarra-100;
