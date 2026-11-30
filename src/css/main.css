@@ -71,4 +71,28 @@ html {
   font-family: "Plus Jakarta Sans", Arial, sans-serif;
 }
 
+.datos-mes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.lista-datos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 2rem;
+  font-size: 1rem;
+  margin-block: 1rem;
+}
+.lista-datos .dato-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+  gap: 1rem;
+  background-color: #F1F3F5;
+  padding: 1.5rem;
+  border-radius: 1rem;
+}
+
 /*# sourceMappingURL=main.css.map */
