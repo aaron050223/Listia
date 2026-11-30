@@ -132,7 +132,14 @@ export const productos = [
         categoriaId: 1,
         stock: 3,
         stockMinimo: 2,
-    }
+    },
+    {
+        id: 19,
+        nombre: 'Ruffles York Queso',
+        categoriaId: 2,
+        stock: 5,
+        stockMinimo: 2,
+    },
 ];
 
 export const pedidos = [
