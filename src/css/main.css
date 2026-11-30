@@ -5,6 +5,11 @@ body {
   background-color: #E4E6EB;
   display: grid;
   grid-template-columns: 20rem 1fr;
+  overscroll-behavior: none;
+}
+
+html {
+  overscroll-behavior: none;
 }
 
 .contenedor-principal {
@@ -21,10 +26,9 @@ body {
   position: sticky;
   top: 0;
   height: 100vh;
-  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 10rem;
+  gap: 5rem;
 }
 .header-principal .menu-nav {
   display: flex;
@@ -34,9 +38,10 @@ body {
 .header-principal .menu-link {
   color: #FFFFFF;
   text-decoration: none;
-  padding: 0.75rem 1rem;
+  padding: 1.2rem 1rem;
   border-radius: 0.5rem;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  font-size: 1.3rem;
+  transition: background-color 0.25s ease;
 }
 .header-principal .menu-link.activo {
   background-color: #5C6275;
@@ -47,8 +52,8 @@ body {
   color: #212529;
 }
 .header-principal .menu-link:not(.activo):hover {
-  margin-left: 1rem;
-  color: #5C6275;
+  background-color: #454A5B;
+  color: #FFFFFF;
 }
 
 /*# sourceMappingURL=main.css.map */
