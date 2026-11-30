@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perfil de usuario | Listia</title>
+    <title>Perfil de usuario - Gestión</title>
     <link rel="stylesheet" href="../css/main.css">
 </head>
+
 <body>
 
     <aside class="header-principal">
@@ -16,9 +18,9 @@
             <a href="pedidos.html" class="menu-link">Pedidos</a>
             <a href="caja.html" class="menu-link">Caja</a>
             <a href="perfil.html" class="menu-link activo">Perfil de usuario</a>
+            <a href="contacto.html" class="menu-link">Contacto</a>
         </nav>
     </aside>
-
     <main class="contenedor-principal">
         <header class="cabecera-pagina">
             <h1 class="cabecera-titulo">Perfil de usuario</h1>
@@ -55,7 +57,11 @@
                 <button type="submit" class="boton-principal">Continuar</button>
             </form>
         </section>
+
+        <h2 class="section-divider-title">Usuarios registrados</h2>
+        <section id="lista-usuarios" class="form-card"></section>
     </main>
+    <script type="module" src="../js/main.js"></script>
 </body>
 
 </html>

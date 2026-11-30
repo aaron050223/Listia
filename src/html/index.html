@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Menú Principal | Listia</title>
+    <title>Menú Principal - Gestión</title>
     <link rel="stylesheet" href="../css/main.css">
 </head>
+
 <body>
+
     <aside class="header-principal">
         <img src="../../../assets/logo.svg" alt="Logo" class="header-logo">
         <nav class="menu-nav">
@@ -15,6 +18,7 @@
             <a href="pedidos.html" class="menu-link">Pedidos</a>
             <a href="caja.html" class="menu-link">Caja</a>
             <a href="perfil.html" class="menu-link">Perfil de usuario</a>
+            <a href="contacto.html" class="menu-link">Contacto</a>
         </nav>
     </aside>
 
@@ -50,31 +54,13 @@
                 <p class="dato-valor" id="kpi-tarjeta">9.091 €</p>
             </article>
         </section>
-
         <section>
             <p>Pedidos pendientes para hoy: <strong id="pending-count">2</strong></p>
-            <section class="lista-pedidos" id="pedidos-hoy">
-                <article class="order-card" data-id="1">
-                    <h3>Bimbo</h3>
-                    <time>11:30</time>
-                    <span class="status-delivered">Entregado</span>
-                </article>
-                <article class="order-card" data-id="2">
-                    <h3>El Pozo</h3>
-                    <time>13:40</time>
-                    <span class="status-pending">Pendiente</span>
-                </article>
-            </section>
+            <section class="lista-pedidos" id="pedidos-hoy"></section>
             <a href="pedidos.html" class="enlace-ver-mas">Ver todos los pedidos</a>
         </section>
-
-        <section id="accesos-rapidos">
-            <h2>Accesos rápidos</h2>
-            <article class="alert-card">
-                <h3>Bajo Stock</h3>
-                <p>Tienes <strong id="low-stock-count">3</strong> productos en bajo stock</p>
-            </article>
-        </section>
+        <section id="accesos-rapidos"><h2>Accesos rápidos</h2></section>
     </main>
+    <script type="module" src="../js/main.js"></script>
 </body>
 </html>
