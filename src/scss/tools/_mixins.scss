@@ -1,0 +1,6 @@
+@mixin flex-cabecera-pagina($gap: 1rem,) {
+    display: flex;
+    flex-direction: column;
+    gap: $gap;
+    align-items: end;
+}

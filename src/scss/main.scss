@@ -1,8 +1,12 @@
 @use 'settings/primitivos';
 @use 'settings/semanticos';
+@use 'settings/tipografia';
 
 @use 'elements/body';
 @use 'elements/html';
 
 @use 'components/contenedor';
 @use 'components/header';
+@use 'components/cabecera-pagina';
+
+@use 'tools/mixins';

@@ -1,0 +1,9 @@
+@use '../settings/tipografia' as tipografia;
+@use '../tools/mixins' as mix;
+
+.cabecera-pagina {
+    @include mix.flex-cabecera-pagina(1rem);
+    .cabecera-titulo {
+        font-family: tipografia.$fuente-secundaria;
+    }
+}
