@@ -1,0 +1,21 @@
+@use '../settings/tipografia' as tipografia;
+@use '../settings/semanticos' as var;
+
+.lista-datos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 2rem;
+    font-size: 1rem;
+    margin-block: 1rem;
+
+    .dato-item {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: start;
+        gap: 1rem;
+        background-color: var.$color-surface;
+        padding: 1.5rem;
+        border-radius: 1rem;
+    }
+}
