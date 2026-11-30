@@ -7,4 +7,5 @@ body {
     background-color: var.$background;
     display: grid;
     grid-template-columns: 20rem 1fr;
+    overscroll-behavior: none;
 }
