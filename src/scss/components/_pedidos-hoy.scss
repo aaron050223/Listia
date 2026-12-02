@@ -27,12 +27,22 @@
         .borde-amarillo {
             border: 0.2rem solid var.$color-warning;
         }
+    }
 
-        .enlace-ver-mas {
-            text-decoration: none;
+    .enlace-ver-mas {
+        text-decoration: none;
+        background-color: var.$color-terciary;
+        color: var.$color-on-terciary;
+        width: fit-content;
+        padding: 1rem;
+        border-radius: 1rem;
 
+        transition: background-color 0.25s ease;
+
+        &:hover {
+            background-color: var.$color-secondary;
+            color: var.$color-on-secondary;
         }
     }
-    
-    
+
 }
