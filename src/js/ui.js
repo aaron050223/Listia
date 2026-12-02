@@ -147,20 +147,24 @@ export const mostrarPedidos = () => {
             tarjeta.classList.add('order-card')
             tarjeta.dataset.id = pedido.id
 
+            const header = document.createElement('header')
+            header.classList.add('cabecera-tarjeta-pedido')
+            tarjeta.appendChild(header)
+
             const titulo = document.createElement('h3')
             titulo.textContent = pedido.proveedor
-            tarjeta.appendChild(titulo)
+            header.appendChild(titulo)
 
             const hora = document.createElement('time')
             hora.textContent = pedido.hora
-            tarjeta.appendChild(hora)
+            header.appendChild(hora)
 
             const estado = document.createElement('span')
             estado.textContent = pedido.estado;
             if (pedido.estado === 'Entregado') {
-                estado.classList.add('status-delivered')
+                tarjeta.classList.add('borde-verde')
             } else {
-                estado.classList.add('status-pending')
+                tarjeta.classList.add('borde-amarillo')
             }
             tarjeta.appendChild(estado);
             contenedor.appendChild(tarjeta)
