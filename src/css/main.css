@@ -81,7 +81,6 @@ html {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
   gap: 2rem;
-  font-size: 1rem;
   margin-block: 1rem;
 }
 .lista-datos .dato-item {
@@ -91,8 +90,38 @@ html {
   align-items: start;
   gap: 1rem;
   background-color: #F1F3F5;
+  color: #212529;
   padding: 1.5rem;
   border-radius: 1rem;
+}
+
+.pedidos-hoy {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.pedidos-hoy .lista-pedidos {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+.pedidos-hoy .lista-pedidos .order-card {
+  background-color: #F1F3F5;
+  color: #212529;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+.pedidos-hoy .lista-pedidos .borde-verde {
+  border: 0.2rem solid #89D576;
+}
+.pedidos-hoy .lista-pedidos .borde-amarillo {
+  border: 0.2rem solid #FFF08A;
+}
+.pedidos-hoy .lista-pedidos .enlace-ver-mas {
+  text-decoration: none;
 }
 
 /*# sourceMappingURL=main.css.map */
