@@ -2,6 +2,31 @@ import { pedidos, accesosRapidos, historialCaja } from './datos.js';
 import { obtenerTodos, obtenerPorId, crear, actualizar, borrar } from './almacen.js';
 import { validarNombre, validarCorreo, validarContrasena, validarConfirmarContrasena, validarFecha, validarTerminos, validarTelefono, validarMotivo, validarMensaje } from './validacion.js';
 
+const construirLi = (nombre, segundoParametro, contenedor, stockMinimo) => {
+    const productoLi = document.createElement('li')
+    productoLi.classList = 'product-item'
+
+    if (stockMinimo) {
+        if (segundoParametro < stockMinimo) {
+            productoLi.classList.add('low-stock')
+        }
+    }
+
+    const nombreProducto = document.createElement('span')
+    nombreProducto.textContent = nombre
+
+    const stockProducto = document.createElement('span')
+    stockProducto.classList = 'product-badge'
+    stockProducto.textContent = segundoParametro
+
+    productoLi.appendChild(nombreProducto)
+    productoLi.appendChild(stockProducto)
+
+    if (contenedor) {
+        contenedor.appendChild(productoLi)
+    }
+}
+
 export const pintarProductosPorCategoria = (categorias, productos) => {
     const contenedor = document.querySelector('.contenedor-principal')
 
@@ -29,24 +54,7 @@ export const pintarProductosPorCategoria = (categorias, productos) => {
                 contadorProducto++
                 contadorProductosCantidad = contadorProductosCantidad + producto.stock
 
-                const productoLi = document.createElement('li')
-                productoLi.classList = 'product-item'
-
-                if (producto.stock < producto.stockMinimo) {
-                    productoLi.classList.add('low-stock')
-                }
-
-                const nombreProducto = document.createElement('span')
-                nombreProducto.textContent = producto.nombre
-
-                const stockProducto = document.createElement('span')
-                stockProducto.classList = 'product-badge'
-                stockProducto.textContent = producto.stock
-
-                productoLi.appendChild(nombreProducto)
-                productoLi.appendChild(stockProducto)
-
-                lista.appendChild(productoLi)
+                construirLi(producto.nombre, producto.stock, lista, producto.stockMinimo)
             }
         }))
         spanCabecera.textContent = ` (${contadorProducto} productos) (${contadorProductosCantidad} productos en stock)`
@@ -109,18 +117,7 @@ export const mostrarInfoPedido = (pedidoId) => {
     carta.appendChild(listaProductos)
 
     pedidoSeleccionado.productos.forEach((producto) => {
-        const productoLi = document.createElement('li')
-        productoLi.classList.add('product-item')
-        listaProductos.appendChild(productoLi)
-
-        const productoNombre = document.createElement('span')
-        productoNombre.textContent = producto.nombre
-        productoLi.appendChild(productoNombre)
-
-        const productoCantidad = document.createElement('span')
-        productoCantidad.classList.add('product-badge')
-        productoCantidad.textContent = producto.cantidad
-        productoLi.appendChild(productoCantidad)
+        construirLi(producto.nombre, producto.cantidad, listaProductos)
     })
 
     const botonCerrar = document.createElement('button')
@@ -197,19 +194,7 @@ export const mostrarPedirPronto = (productos) => {
     const lista = document.querySelector('#pedir-pronto .lista-productos')
     productos.forEach((producto) => {
         if (producto.stock <= producto.stockMinimo) {
-            const productoLi = document.createElement('li')
-            productoLi.classList.add('product-item')
-
-            const nombreProducto = document.createElement('span')
-            nombreProducto.textContent = producto.nombre
-            productoLi.appendChild(nombreProducto)
-
-            const stockProducto = document.createElement('span')
-            stockProducto.classList.add('product-badge')
-            stockProducto.textContent = producto.stock
-            productoLi.appendChild(stockProducto)
-
-            lista.appendChild(productoLi)
+            construirLi(producto.nombre, producto.stock, lista)
         }
     })
 }
@@ -243,19 +228,7 @@ export const mostrarFechasPedidos = () => {
         pedidos.forEach((pedido => {
             if (pedido.fecha === fecha) {
                 pedido.productos.forEach((producto => {
-                    const contenedorProducto = document.createElement('li')
-                    contenedorProducto.classList.add('product-item')
-
-                    const nombreProducto = document.createElement('span')
-                    nombreProducto.textContent = producto.nombre
-                    contenedorProducto.appendChild(nombreProducto)
-
-                    const cantidadProducto = document.createElement('span')
-                    cantidadProducto.classList.add('product-badge')
-                    cantidadProducto.textContent = producto.cantidad
-                    contenedorProducto.appendChild(cantidadProducto)
-
-                    productosLista.appendChild(contenedorProducto)
+                    construirLi(producto.nombre, producto.cantidad, productosLista)
                 }))
             }
         }))

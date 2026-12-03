@@ -132,6 +132,13 @@ export const productos = [
         categoriaId: 1,
         stock: 3,
         stockMinimo: 2,
+    },
+    {
+        id: 19,
+        nombre: 'Risketos',
+        categoriaId: 2,
+        stock: 8,
+        stockMinimo: 2,
     }
 ];
 
