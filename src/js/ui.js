@@ -172,7 +172,7 @@ export const mostrarPedidos = () => {
     });
 }
 
-export const mostrarAlertaStock = () => {
+export const mostrarAccionesRapidas = () => {
     const seccion = document.querySelector('#accesos-rapidos')
     accesosRapidos.forEach((acceso) => {
         const tarjeta = document.createElement('article')

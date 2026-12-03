@@ -120,8 +120,22 @@ html {
 .pedidos-hoy .lista-pedidos .borde-amarillo {
   border: 0.2rem solid #FFF08A;
 }
-.pedidos-hoy .lista-pedidos .enlace-ver-mas {
+.pedidos-hoy .enlace-ver-mas {
   text-decoration: none;
+  background-color: #454A5B;
+  color: #FFFFFF;
+  width: fit-content;
+  padding: 1rem;
+  border-radius: 1rem;
+  transition: background-color 0.25s ease;
+}
+.pedidos-hoy .enlace-ver-mas:hover {
+  background-color: #5C6275;
+  color: #FFFFFF;
+}
+
+#accesos-rapidos {
+  margin-block: 1rem;
 }
 
 /*# sourceMappingURL=main.css.map */
