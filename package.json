@@ -1,0 +1,26 @@
+{
+  "name": "listia",
+  "version": "1.0.0",
+  "description": "Documentación:",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aaron050223/Listia.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/aaron050223/Listia/issues"
+  },
+  "homepage": "https://github.com/aaron050223/Listia#readme",
+  "devDependencies": {
+    "json-server": "^0.17.4"
+  }
+}
