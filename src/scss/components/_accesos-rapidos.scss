@@ -1,3 +1,20 @@
+@use '../settings/semanticos' as var;
+@use '../settings/tipografia' as tipografia;
+
 #accesos-rapidos {
-    margin-block: 1rem;
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    .accion-rapida-card {
+        background-color: var.$color-surface;
+        color: var.$color-on-surface;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+        gap: 2rem;
+        margin-block: 1rem;
+        padding: 1.5rem;
+        border-radius: 1rem;
+    }
 }

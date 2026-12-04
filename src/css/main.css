@@ -118,7 +118,7 @@ html {
   border: 0.2rem solid #89D576;
 }
 .pedidos-hoy .lista-pedidos .borde-amarillo {
-  border: 0.2rem solid #FFF08A;
+  border: 0.2rem solid #E8C400;
 }
 .pedidos-hoy .enlace-ver-mas {
   text-decoration: none;
@@ -135,7 +135,20 @@ html {
 }
 
 #accesos-rapidos {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+#accesos-rapidos .accion-rapida-card {
+  background-color: #F1F3F5;
+  color: #212529;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 2rem;
   margin-block: 1rem;
+  padding: 1.5rem;
+  border-radius: 1rem;
 }
 
 /*# sourceMappingURL=main.css.map */

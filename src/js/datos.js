@@ -232,10 +232,21 @@ export const pedidos = [
 export const accesosRapidos = [
     {
         id: 1,
+        tipo: 'alerta',
         titulo: 'Bajo Stock',
         textoAntes: 'Tienes ',
         cantidad: productos.filter((p) => p.stock < p.stockMinimo).length,
-        textoDespues: ' productos en bajo stock'
+        textoDespues: ' productos en bajo stock',
+        url: 'stock.html',
+        textoEnlace: 'Revisar stock'
+    },
+    {
+        id: 2,
+        tipo: 'info',
+        titulo: 'Cierre de caja',
+        textoAntes: 'Falta registrar el arqueo de hoy (23/07/2026).',
+        url: 'caja.html',
+        textoEnlace: 'Ir a caja'
     }
 ]
 

@@ -174,27 +174,55 @@ export const mostrarPedidos = () => {
 
 export const mostrarAccionesRapidas = () => {
     const seccion = document.querySelector('#accesos-rapidos')
+    if (!seccion) return
+
+    const listaAccionesRapidas = document.createElement('section')
+    listaAccionesRapidas.classList.add('lista-acciones-rapidas')
+
     accesosRapidos.forEach((acceso) => {
         const tarjeta = document.createElement('article')
-        tarjeta.classList.add('alert-card');
+        tarjeta.classList.add('accion-rapida-card')
+
+        if (acceso.tipo) {
+            tarjeta.classList.add(`accion-${acceso.tipo}`)
+        }
 
         const titulo = document.createElement('h3')
+        titulo.classList.add('accion-rapida-titulo')
         titulo.textContent = acceso.titulo
         tarjeta.appendChild(titulo)
 
         const parrafo = document.createElement('p')
-        parrafo.textContent = acceso.textoAntes
+        parrafo.classList.add('accion-rapida-texto')
 
-        const cantidad = document.createElement('strong')
-        cantidad.id = 'low-stock-count'
-        cantidad.textContent = acceso.cantidad
-        parrafo.appendChild(cantidad)
+        if (acceso.textoAntes) {
+            parrafo.append(acceso.textoAntes)
+        }
 
-        parrafo.append(acceso.textoDespues)
+        if (acceso.cantidad !== undefined && acceso.cantidad !== null) {
+            const cantidad = document.createElement('strong')
+            cantidad.classList.add('accion-rapida-cantidad')
+            cantidad.textContent = acceso.cantidad
+            parrafo.appendChild(cantidad)
+        }
+
+        if (acceso.textoDespues) {
+            parrafo.append(acceso.textoDespues)
+        }
+
         tarjeta.appendChild(parrafo)
 
-        seccion.appendChild(tarjeta)
-    });
+        if (acceso.url) {
+            const enlace = document.createElement('a')
+            enlace.href = acceso.url
+            enlace.classList.add('accion-rapida-enlace')
+            enlace.textContent = acceso.textoEnlace || 'Ir'
+            tarjeta.appendChild(enlace)
+        }
+
+        listaAccionesRapidas.appendChild(tarjeta)
+    })
+    seccion.appendChild(listaAccionesRapidas)
 }
 
 export const mostrarPedirPronto = (productos) => {
