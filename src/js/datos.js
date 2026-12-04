@@ -262,3 +262,30 @@ export const historialCaja = [
         gastos: 20
     }
 ]
+
+export const seccionesMenu = [
+    {
+        seccionNombre: 'Menú Principal',
+        ruta: 'index.html'
+    },
+    {
+        seccionNombre: 'Stock',
+        ruta: 'stock.html'
+    },
+    {
+        seccionNombre: 'Pedidos',
+        ruta: 'pedidos.html'
+    },
+    {
+        seccionNombre: 'Caja',
+        ruta: 'caja.html'
+    },
+    {
+        seccionNombre: 'Perfil de usuario',
+        ruta: 'perfil.html'
+    },
+    {
+        seccionNombre: 'Contacto',
+        ruta: 'contacto.html'
+    },
+]

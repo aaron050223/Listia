@@ -2,6 +2,30 @@ import { pedidos, accesosRapidos, historialCaja } from './datos.js';
 import { obtenerTodos, obtenerPorId, crear, actualizar, borrar } from './almacen.js';
 import { validarNombre, validarCorreo, validarContrasena, validarConfirmarContrasena, validarFecha, validarTerminos, validarTelefono, validarMotivo, validarMensaje } from './validacion.js';
 
+export const mostrarMenuLateral = (seccionesMenu, seccionSeleccionada) => {
+    const contenedor = document.querySelector('.header-principal')
+    const logo = document.createElement('img')
+    logo.src = '../../../assets/logo.svg'
+    logo.alt = 'Logo'
+    logo.classList.add('header-logo')
+    contenedor.appendChild(logo)
+
+    const listaSecciones = document.createElement('nav')
+    listaSecciones.classList.add('menu-nav')
+    contenedor.appendChild(listaSecciones)
+
+    seccionesMenu.forEach((seccion) => {
+        const seccionPulsar = document.createElement('a')
+        seccionPulsar.href = seccion.ruta
+        seccionPulsar.textContent = seccion.seccionNombre
+        seccionPulsar.classList.add('menu-link')
+        if (seccion.ruta === seccionSeleccionada) {
+            seccionPulsar.classList.add('activo')
+        }
+        listaSecciones.appendChild(seccionPulsar)        
+    })
+}
+
 const construirLi = (nombre, segundoParametro, contenedor, stockMinimo) => {
     const productoLi = document.createElement('li')
     productoLi.classList = 'product-item'
