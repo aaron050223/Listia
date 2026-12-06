@@ -1,6 +1,21 @@
-import { pedidos, accesosRapidos, historialCaja } from './datos.js';
 import { obtenerTodos, obtenerPorId, crear, actualizar, borrar } from './almacen.js';
 import { validarNombre, validarCorreo, validarContrasena, validarConfirmarContrasena, validarFecha, validarTerminos, validarTelefono, validarMotivo, validarMensaje } from './validacion.js';
+
+const mostrarEstadoMensaje = (contenedor, texto, esError = false) => {
+    let parrafo = contenedor.querySelector('.estado-servidor')
+    if (!parrafo) {
+        parrafo = document.createElement('p')
+        parrafo.classList.add('estado-servidor')
+        contenedor.prepend(parrafo)
+    }
+    parrafo.textContent = texto
+    parrafo.style.color = esError ? 'red' : 'inherit'
+}
+
+const limpiarEstadoMensaje = (contenedor) => {
+    const parrafo = contenedor.querySelector('.estado-servidor')
+    if (parrafo) parrafo.remove()
+}
 
 export const mostrarMenuLateral = (seccionesMenu, seccionSeleccionada) => {
     const contenedor = document.querySelector('.header-principal')
@@ -22,7 +37,7 @@ export const mostrarMenuLateral = (seccionesMenu, seccionSeleccionada) => {
         if (seccion.ruta === seccionSeleccionada) {
             seccionPulsar.classList.add('activo')
         }
-        listaSecciones.appendChild(seccionPulsar)        
+        listaSecciones.appendChild(seccionPulsar)
     })
 }
 
@@ -54,7 +69,7 @@ const construirLi = (nombre, segundoParametro, contenedor, stockMinimo) => {
 export const pintarProductosPorCategoria = (categorias, productos) => {
     const contenedor = document.querySelector('.contenedor-principal')
 
-    categorias.forEach((categoria => {
+    categorias.forEach((categoria) => {
         const seccion = document.createElement('section')
         const cabecera = document.createElement('header')
         const tituloCabecera = document.createElement('h2')
@@ -73,97 +88,114 @@ export const pintarProductosPorCategoria = (categorias, productos) => {
 
         let contadorProducto = 0
         let contadorProductosCantidad = 0
-        productos.forEach((producto => {
+        productos.forEach((producto) => {
             if (producto.categoriaId === categoria.id) {
                 contadorProducto++
                 contadorProductosCantidad = contadorProductosCantidad + producto.stock
 
                 construirLi(producto.nombre, producto.stock, lista, producto.stockMinimo)
             }
-        }))
+        })
         spanCabecera.textContent = ` (${contadorProducto} productos) (${contadorProductosCantidad} productos en stock)`
 
         seccion.appendChild(cabecera)
         seccion.appendChild(lista)
         contenedor.appendChild(seccion)
-    }))
+    })
 }
 
-export const mostrarInfoPedido = (pedidoId) => {
-    const pedidoSeleccionado = pedidos.find((pedido) => pedido.id === Number(pedidoId));
-    console.log(pedidoSeleccionado);
+export const mostrarInfoPedido = async (pedidoId) => {
+    try {
+        const pedidoSeleccionado = await obtenerPorId('pedidos', pedidoId)
+        if (!pedidoSeleccionado) return
 
-    const contenedor = document.createElement('section')
-    contenedor.classList.add('popup-overlay')
-    contenedor.id = 'pedido-bimbo-popup'
+        const contenedor = document.createElement('section')
+        contenedor.classList.add('popup-overlay')
+        contenedor.id = 'pedido-bimbo-popup'
 
-    const carta = document.createElement('article')
-    carta.classList.add('popup-card')
-    contenedor.appendChild(carta)
+        const carta = document.createElement('article')
+        carta.classList.add('popup-card')
+        contenedor.appendChild(carta)
 
-    const cabecera = document.createElement('header')
-    cabecera.classList.add('tarjeta-header')
-    carta.appendChild(cabecera)
+        const cabecera = document.createElement('header')
+        cabecera.classList.add('tarjeta-header')
+        carta.appendChild(cabecera)
 
-    const proveedor = document.createElement('h2')
-    proveedor.classList.add('tarjeta-titulo')
-    proveedor.textContent = pedidoSeleccionado.proveedor
-    proveedor.id = 'popup-proveedor'
-    cabecera.appendChild(proveedor)
+        const proveedor = document.createElement('h2')
+        proveedor.classList.add('tarjeta-titulo')
+        proveedor.textContent = pedidoSeleccionado.proveedor
+        proveedor.id = 'popup-proveedor'
+        cabecera.appendChild(proveedor)
 
-    const estado = document.createElement('span')
-    estado.textContent = pedidoSeleccionado.estado
-    estado.classList.add('status-pending')
-    estado.id = 'popup-estado'
-    cabecera.appendChild(estado)
+        const estado = document.createElement('span')
+        estado.textContent = pedidoSeleccionado.estado
+        estado.classList.add('status-pending')
+        estado.id = 'popup-estado'
+        cabecera.appendChild(estado)
 
-    const parrafo = document.createElement('p')
-    parrafo.classList.add('popup-fecha-hora')
-    carta.appendChild(parrafo)
+        const parrafo = document.createElement('p')
+        parrafo.classList.add('popup-fecha-hora')
+        carta.appendChild(parrafo)
 
-    const fechaHoraTexto = document.createElement('strong')
-    fechaHoraTexto.textContent = 'Fecha y hora: '
-    parrafo.appendChild(fechaHoraTexto)
+        const fechaHoraTexto = document.createElement('strong')
+        fechaHoraTexto.textContent = 'Fecha y hora: '
+        parrafo.appendChild(fechaHoraTexto)
 
-    const fechaHoraReal = document.createElement('span')
-    fechaHoraReal.id = 'modal-fecha-hora'
-    fechaHoraReal.textContent = `${pedidoSeleccionado.fecha} • ${pedidoSeleccionado.hora}`
-    parrafo.appendChild(fechaHoraReal)
+        const fechaHoraReal = document.createElement('span')
+        fechaHoraReal.id = 'modal-fecha-hora'
+        fechaHoraReal.textContent = `${pedidoSeleccionado.fecha} • ${pedidoSeleccionado.hora}`
+        parrafo.appendChild(fechaHoraReal)
 
-    const productosPedidosTitulo = document.createElement('h3')
-    productosPedidosTitulo.textContent = 'Productos del pedido:'
-    carta.appendChild(productosPedidosTitulo)
+        const productosPedidosTitulo = document.createElement('h3')
+        productosPedidosTitulo.textContent = 'Productos del pedido:'
+        carta.appendChild(productosPedidosTitulo)
 
-    const listaProductos = document.createElement('ul')
-    listaProductos.classList.add('productos-lista')
-    listaProductos.classList.add('popup-producto')
-    listaProductos.id = 'popup-lista-productos'
-    carta.appendChild(listaProductos)
+        const listaProductos = document.createElement('ul')
+        listaProductos.classList.add('productos-lista')
+        listaProductos.classList.add('popup-producto')
+        listaProductos.id = 'popup-lista-productos'
+        carta.appendChild(listaProductos)
 
-    pedidoSeleccionado.productos.forEach((producto) => {
-        construirLi(producto.nombre, producto.cantidad, listaProductos)
-    })
+        pedidoSeleccionado.productos.forEach((producto) => {
+            construirLi(producto.nombre, producto.cantidad, listaProductos)
+        })
 
-    const botonCerrar = document.createElement('button')
-    botonCerrar.type = 'button'
-    botonCerrar.classList.add('boton-principal')
-    botonCerrar.id = 'btn-cerrar-popup'
-    botonCerrar.textContent = 'Cerrar'
-    carta.appendChild(botonCerrar)
+        const botonCerrar = document.createElement('button')
+        botonCerrar.type = 'button'
+        botonCerrar.classList.add('boton-principal')
+        botonCerrar.id = 'btn-cerrar-popup'
+        botonCerrar.textContent = 'Cerrar'
+        carta.appendChild(botonCerrar)
 
-    botonCerrar.addEventListener('click', () => {
-        contenedor.remove()
-    })
+        botonCerrar.addEventListener('click', () => {
+            contenedor.remove()
+        })
 
-    contenedor.classList.add('activo')
-    document.body.appendChild(contenedor)
+        contenedor.classList.add('activo')
+        document.body.appendChild(contenedor)
+    } catch (error) {
+        console.error(error)
+        alert('Error al cargar el detalle del pedido desde el servidor.')
+    }
 }
 
-export const mostrarPedidos = () => {
+export const mostrarPedidos = async () => {
     const contenedor = document.querySelector('#pedidos-hoy')
+    contenedor.replaceChildren()
+    mostrarEstadoMensaje(contenedor, 'Cargando pedidos...')
 
-    pedidos.forEach((pedido) => {
-        if (pedido.fecha === '23/07/2026') { // He puesto la fecha fija para que siempre se muestre algo
+    try {
+        const pedidos = await obtenerTodos('pedidos')
+        contenedor.replaceChildren()
+
+        const pedidosHoy = pedidos.filter((pedido) => pedido.fecha === '23/07/2026')
+
+        if (pedidosHoy.length === 0) {
+            mostrarEstadoMensaje(contenedor, 'No hay pedidos programados para hoy.')
+            return
+        }
+
+        pedidosHoy.forEach((pedido) => {
             const tarjeta = document.createElement('article')
             tarjeta.classList.add('order-card')
             tarjeta.dataset.id = pedido.id
@@ -177,41 +209,62 @@ export const mostrarPedidos = () => {
             tarjeta.appendChild(hora)
 
             const estado = document.createElement('span')
-            estado.textContent = pedido.estado;
+            estado.textContent = pedido.estado
             if (pedido.estado === 'Entregado') {
                 estado.classList.add('status-delivered')
             } else {
                 estado.classList.add('status-pending')
             }
-            tarjeta.appendChild(estado);
+            tarjeta.appendChild(estado)
             contenedor.appendChild(tarjeta)
-        }
-    });
+        })
+    } catch (error) {
+        console.error(error)
+        contenedor.replaceChildren()
+        mostrarEstadoMensaje(contenedor, 'Error al cargar los pedidos del servidor.', true)
+    }
 }
 
-export const mostrarAlertaStock = () => {
+export const mostrarAlertaStock = async () => {
     const seccion = document.querySelector('#accesos-rapidos')
-    accesosRapidos.forEach((acceso) => {
-        const tarjeta = document.createElement('article')
-        tarjeta.classList.add('alert-card');
+    seccion.replaceChildren()
+    mostrarEstadoMensaje(seccion, 'Cargando alertas...')
 
-        const titulo = document.createElement('h3')
-        titulo.textContent = acceso.titulo
-        tarjeta.appendChild(titulo)
+    try {
+        const accesosRapidos = await obtenerTodos('accesosRapidos')
+        seccion.replaceChildren()
 
-        const parrafo = document.createElement('p')
-        parrafo.textContent = acceso.textoAntes
+        if (accesosRapidos.length === 0) {
+            mostrarEstadoMensaje(seccion, 'No hay alertas activas.')
+            return
+        }
 
-        const cantidad = document.createElement('strong')
-        cantidad.id = 'low-stock-count'
-        cantidad.textContent = acceso.cantidad
-        parrafo.appendChild(cantidad)
+        accesosRapidos.forEach((acceso) => {
+            const tarjeta = document.createElement('article')
+            tarjeta.classList.add('alert-card')
 
-        parrafo.append(acceso.textoDespues)
-        tarjeta.appendChild(parrafo)
+            const titulo = document.createElement('h3')
+            titulo.textContent = acceso.titulo
+            tarjeta.appendChild(titulo)
 
-        seccion.appendChild(tarjeta)
-    });
+            const parrafo = document.createElement('p')
+            parrafo.textContent = acceso.textoAntes
+
+            const cantidad = document.createElement('strong')
+            cantidad.id = 'low-stock-count'
+            cantidad.textContent = acceso.cantidad
+            parrafo.appendChild(cantidad)
+
+            parrafo.append(acceso.textoDespues)
+            tarjeta.appendChild(parrafo)
+
+            seccion.appendChild(tarjeta)
+        })
+    } catch (error) {
+        console.error(error)
+        seccion.replaceChildren()
+        mostrarEstadoMensaje(seccion, 'Error al cargar los accesos rápidos.', true)
+    }
 }
 
 export const mostrarPedirPronto = (productos) => {
@@ -223,127 +276,182 @@ export const mostrarPedirPronto = (productos) => {
     })
 }
 
-export const mostrarFechasPedidos = () => {
-    const listaAuxiliar = []
-    pedidos.forEach((pedido => {
-        if (!listaAuxiliar.includes(pedido.fecha)) {
-            listaAuxiliar.push(pedido.fecha)
-        }
-    }))
-    listaAuxiliar.forEach((fecha => {
-        const contenedor = document.querySelector('.contenedor-principal')
-        const seccion = document.createElement('section')
-        seccion.classList.add('tarjeta')
-        contenedor.appendChild(seccion)
+export const mostrarFechasPedidos = async () => {
+    const contenedor = document.querySelector('.contenedor-principal')
+    mostrarEstadoMensaje(contenedor, 'Cargando historial de pedidos...')
 
-        const fechaTitulo = document.createElement('header')
-        fechaTitulo.classList.add('tarjeta-header')
-        seccion.appendChild(fechaTitulo)
+    try {
+        const pedidos = await obtenerTodos('pedidos')
+        limpiarEstadoMensaje(contenedor)
 
-        const fechaTituloH2 = document.createElement('h2')
-        fechaTituloH2.classList.add('tarjeta-titulo')
-        fechaTituloH2.textContent = fecha
-        fechaTitulo.appendChild(fechaTituloH2)
-
-        const productosLista = document.createElement('ul')
-        productosLista.classList.add('lista-productos')
-        seccion.appendChild(productosLista)
-
-        pedidos.forEach((pedido => {
-            if (pedido.fecha === fecha) {
-                pedido.productos.forEach((producto => {
-                    construirLi(producto.nombre, producto.cantidad, productosLista)
-                }))
+        const listaAuxiliar = []
+        pedidos.forEach((pedido) => {
+            if (!listaAuxiliar.includes(pedido.fecha)) {
+                listaAuxiliar.push(pedido.fecha)
             }
-        }))
-    }))
+        })
+
+        listaAuxiliar.forEach((fecha) => {
+            const seccion = document.createElement('section')
+            seccion.classList.add('tarjeta')
+            contenedor.appendChild(seccion)
+
+            const fechaTitulo = document.createElement('header')
+            fechaTitulo.classList.add('tarjeta-header')
+            seccion.appendChild(fechaTitulo)
+
+            const fechaTituloH2 = document.createElement('h2')
+            fechaTituloH2.classList.add('tarjeta-titulo')
+            fechaTituloH2.textContent = fecha
+            fechaTitulo.appendChild(fechaTituloH2)
+
+            const productosLista = document.createElement('ul')
+            productosLista.classList.add('lista-productos')
+            seccion.appendChild(productosLista)
+
+            pedidos.forEach((pedido) => {
+                if (pedido.fecha === fecha) {
+                    pedido.productos.forEach((producto) => {
+                        construirLi(producto.nombre, producto.cantidad, productosLista)
+                    })
+                }
+            })
+        })
+    } catch (error) {
+        console.error(error)
+        mostrarEstadoMensaje(contenedor, 'Error al cargar los pedidos desde el servidor.', true)
+    }
 }
 
-export const mostrarCajaDiasAnteriores = () => {
+export const mostrarCajaDiasAnteriores = async () => {
     const contenedor = document.querySelector('#caja-historial')
-    historialCaja.forEach((dia) => {
-        const carta = document.createElement('article')
-        carta.classList.add('form-card')
+    contenedor.replaceChildren()
+    mostrarEstadoMensaje(contenedor, 'Cargando historial de caja...')
 
-        const titulo = document.createElement('h2')
-        titulo.textContent = dia.fecha
-        carta.appendChild(titulo)
+    try {
+        const historialCaja = await obtenerTodos('historialCaja')
+        contenedor.replaceChildren()
 
-        const lista = document.createElement('ul')
-        lista.classList.add('history-list')
+        if (historialCaja.length === 0) {
+            mostrarEstadoMensaje(contenedor, 'No hay registros de caja anteriores.')
+            return
+        }
 
-        const totalCalculado = dia.tarjeta + dia.efectivo - dia.gastos
-        const valores = [dia.tarjeta, dia.efectivo, dia.gastos, totalCalculado]
+        historialCaja.forEach((dia) => {
+            const carta = document.createElement('article')
+            carta.classList.add('form-card')
 
-        valores.forEach((valor, indice) => {
-            const fila = document.createElement('li')
-            fila.classList.add('history-row')
+            const titulo = document.createElement('h2')
+            titulo.textContent = dia.fecha
+            carta.appendChild(titulo)
 
-            if (indice === valores.length - 1) {
-                fila.classList.add('total')
-            }
+            const lista = document.createElement('ul')
+            lista.classList.add('history-list')
 
-            fila.textContent = `${valor.toFixed(2)} €`
-            lista.appendChild(fila);
-        });
+            const totalCalculado = dia.tarjeta + dia.efectivo - dia.gastos
+            const valores = [dia.tarjeta, dia.efectivo, dia.gastos, totalCalculado]
 
-        carta.appendChild(lista)
-        contenedor.appendChild(carta)
-    })
+            valores.forEach((valor, indice) => {
+                const fila = document.createElement('li')
+                fila.classList.add('history-row')
+
+                if (indice === valores.length - 1) {
+                    fila.classList.add('total')
+                }
+
+                fila.textContent = `${valor.toFixed(2)} €`
+                lista.appendChild(fila)
+            })
+
+            carta.appendChild(lista)
+            contenedor.appendChild(carta)
+        })
+    } catch (error) {
+        console.error(error)
+        contenedor.replaceChildren()
+        mostrarEstadoMensaje(contenedor, 'Error al cargar el historial de caja.', true)
+    }
 }
 
 export const listenerPedido = () => {
     const pedidos = document.querySelector('#pedidos-hoy')
-    pedidos.addEventListener('click', e => {
+    pedidos.addEventListener('click', async (e) => {
         const pedidoTitulo = e.target.closest('.order-card')
 
-        // Para arreglar el fallo del closest comentado en clase
-        if (!pedidoTitulo) return;
+        if (!pedidoTitulo) return
 
-        const pedidoId = pedidoTitulo.dataset.id;
-        mostrarInfoPedido(pedidoId);
+        const pedidoId = pedidoTitulo.dataset.id
+        await mostrarInfoPedido(pedidoId)
     })
 }
 
-export const mostrarUsuarios = () => {
+export const mostrarAyuda = async () => {
+    const parrafoAyuda = document.querySelector('#texto-ayuda')
+    if (!parrafoAyuda) return
+
+    try {
+        const respuesta = await fetch('../ayuda.txt')
+
+        if (!respuesta.ok) {
+            throw new Error(`Error ${respuesta.status} al cargar el fichero de ayuda`)
+        }
+
+        const texto = await respuesta.text()
+        parrafoAyuda.textContent = texto
+    } catch (error) {
+        console.error(error)
+        parrafoAyuda.textContent = 'No se pudo cargar la información de ayuda.'
+        parrafoAyuda.style.color = 'red'
+    }
+}
+
+export const mostrarUsuarios = async () => {
     const contenedor = document.querySelector('#lista-usuarios')
-    const usuarios = obtenerTodos('usuarios')
-
     contenedor.replaceChildren()
+    mostrarEstadoMensaje(contenedor, 'Cargando usuarios...')
 
-    if (usuarios.length === 0) {
-        const vacio = document.createElement('p')
-        vacio.textContent = 'No hay usuarios registrados todavía.'
-        contenedor.appendChild(vacio)
-    } else {
-        usuarios.forEach((usuario) => {
-            const fila = document.createElement('article')
-            fila.classList.add('history-row')
+    try {
+        const usuarios = await obtenerTodos('usuarios')
+        contenedor.replaceChildren()
 
-            const info = document.createElement('span')
-            info.textContent = `${usuario.nombre} (${usuario.email}) • Nac: ${usuario.fechaNacimiento}`
+        if (usuarios.length === 0) {
+            const vacio = document.createElement('p')
+            vacio.textContent = 'No hay usuarios registrados todavía.'
+            contenedor.appendChild(vacio)
+        } else {
+            usuarios.forEach((usuario) => {
+                const fila = document.createElement('article')
+                fila.classList.add('history-row')
 
-            const botones = document.createElement('div')
-            botones.classList.add('usuario-acciones')
+                const info = document.createElement('span')
+                info.textContent = `${usuario.nombre} (${usuario.email}) • Nac: ${usuario.fechaNacimiento}`
 
-            const botonEditar = document.createElement('button')
-            botonEditar.type = 'button'
-            botonEditar.textContent = 'Editar'
-            botonEditar.dataset.id = usuario.id
-            botonEditar.classList.add('btn-editar')
+                const botones = document.createElement('div')
+                botones.classList.add('usuario-acciones')
 
-            const botonBorrar = document.createElement('button')
-            botonBorrar.type = 'button'
-            botonBorrar.textContent = 'Borrar'
-            botonBorrar.dataset.id = usuario.id
-            botonBorrar.classList.add('btn-borrar')
+                const botonEditar = document.createElement('button')
+                botonEditar.type = 'button'
+                botonEditar.textContent = 'Editar'
+                botonEditar.dataset.id = usuario.id
+                botonEditar.classList.add('btn-editar')
 
-            botones.appendChild(botonEditar)
-            botones.appendChild(botonBorrar)
-            fila.appendChild(info)
-            fila.appendChild(botones)
-            contenedor.appendChild(fila)
-        })
+                const botonBorrar = document.createElement('button')
+                botonBorrar.type = 'button'
+                botonBorrar.textContent = 'Borrar'
+                botonBorrar.dataset.id = usuario.id
+                botonBorrar.classList.add('btn-borrar')
+
+                botones.appendChild(botonEditar)
+                botones.appendChild(botonBorrar)
+                fila.appendChild(info)
+                fila.appendChild(botones)
+                contenedor.appendChild(fila)
+            })
+        }
+    } catch (error) {
+        console.error(error)
+        contenedor.replaceChildren()
+        mostrarEstadoMensaje(contenedor, 'Error al cargar los usuarios. Comprueba la conexión con el servidor.', true)
     }
 }
 
@@ -361,7 +469,7 @@ export const listenerPerfil = () => {
 
     let idEditando = null
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
         e.preventDefault()
 
         let hayErrores = false
@@ -391,8 +499,6 @@ export const listenerPerfil = () => {
 
         comprobarCampo(inputNombre, validarNombre(inputNombre.value))
         comprobarCampo(inputEmail, validarCorreo(inputEmail.value))
-        comprobarCampo(inputPassword, validarContrasena(inputPassword.value, inputPassword.minLength))
-        comprobarCampo(inputPasswordRepetida, validarConfirmarContrasena(inputPassword.value, inputPasswordRepetida.value))
         comprobarCampo(inputFecha, validarFecha(inputFecha.value))
         comprobarCampo(inputTerminos, validarTerminos(inputTerminos.checked))
 
@@ -404,76 +510,108 @@ export const listenerPerfil = () => {
                 terminos: inputTerminos.checked
             }
 
-            if (idEditando !== null) {
-                actualizar('usuarios', idEditando, datosUsuario)
-                idEditando = null
-                botonSubmit.textContent = 'Continuar'
-            } else {
-                crear('usuarios', datosUsuario)
-            }
+            try {
+                mostrarEstadoMensaje(form, 'Guardando usuario...')
+                botonSubmit.disabled = true
 
-            form.reset()
-            mostrarUsuarios()
+                if (idEditando !== null) {
+                    await actualizar('usuarios', idEditando, datosUsuario)
+                    idEditando = null
+                    botonSubmit.textContent = 'Continuar'
+                } else {
+                    await crear('usuarios', datosUsuario)
+                }
+
+                limpiarEstadoMensaje(form)
+                form.reset()
+                await mostrarUsuarios()
+            } catch (error) {
+                console.error(error)
+                mostrarEstadoMensaje(form, 'Error al guardar el usuario en el servidor. Inténtalo de nuevo.', true)
+            } finally {
+                botonSubmit.disabled = false
+            }
         } else {
             primerInputConError.focus()
         }
     })
 
-    listaUsuarios.addEventListener('click', (e) => {
+    listaUsuarios.addEventListener('click', async (e) => {
         if (e.target.classList.contains('btn-editar')) {
             const id = e.target.dataset.id
-            const usuario = obtenerPorId('usuarios', id)
+            try {
+                mostrarEstadoMensaje(listaUsuarios, 'Cargando datos del usuario...')
+                const usuario = await obtenerPorId('usuarios', id)
+                limpiarEstadoMensaje(listaUsuarios)
 
-            if (usuario !== null) {
-                inputNombre.value = usuario.nombre
-                inputEmail.value = usuario.email
-                inputFecha.value = usuario.fechaNacimiento
-                inputTerminos.checked = usuario.terminos
+                if (usuario !== null) {
+                    inputNombre.value = usuario.nombre
+                    inputEmail.value = usuario.email
+                    inputFecha.value = usuario.fechaNacimiento
+                    inputTerminos.checked = usuario.terminos
 
-                idEditando = usuario.id
-                botonSubmit.textContent = 'Guardar cambios'
+                    idEditando = usuario.id
+                    botonSubmit.textContent = 'Guardar cambios'
+                }
+            } catch (error) {
+                console.error(error)
+                mostrarEstadoMensaje(listaUsuarios, 'Error al cargar el usuario para editar.', true)
             }
         } else if (e.target.classList.contains('btn-borrar')) {
             const id = e.target.dataset.id
 
             if (confirm('¿Seguro que quieres borrar este usuario?')) {
-                borrar('usuarios', id)
-                mostrarUsuarios()
+                try {
+                    mostrarEstadoMensaje(listaUsuarios, 'Borrando usuario...')
+                    await borrar('usuarios', id)
+                    await mostrarUsuarios()
+                } catch (error) {
+                    console.error(error)
+                    mostrarEstadoMensaje(listaUsuarios, 'Error al borrar el usuario en el servidor.', true)
+                }
             }
         }
     })
 }
 
-export const mostrarMensajes = () => {
+export const mostrarMensajes = async () => {
     const contenedor = document.querySelector('#lista-mensajes')
-    const mensajes = obtenerTodos('mensajes')
-
     contenedor.replaceChildren()
+    mostrarEstadoMensaje(contenedor, 'Cargando mensajes...')
 
-    if (mensajes.length === 0) {
-        const vacio = document.createElement('p')
-        vacio.textContent = 'No hay mensajes enviados todavía.'
-        contenedor.appendChild(vacio)
-    } else {
-        mensajes.forEach((mensaje) => {
-            const fila = document.createElement('article')
-            fila.classList.add('history-row')
+    try {
+        const mensajes = await obtenerTodos('mensajes')
+        contenedor.replaceChildren()
 
-            const info = document.createElement('span')
-            const textoTelefono = mensaje.telefono ? ` • Tel: ${mensaje.telefono}` : ''
-            const textoLlamar = mensaje.llamar ? ' (Prefiere llamada)' : ''
-            info.textContent = `${mensaje.nombre} (${mensaje.email}${textoTelefono}${textoLlamar}) — [${mensaje.motivo}]: ${mensaje.mensaje}`
+        if (mensajes.length === 0) {
+            const vacio = document.createElement('p')
+            vacio.textContent = 'No hay mensajes enviados todavía.'
+            contenedor.appendChild(vacio)
+        } else {
+            mensajes.forEach((mensaje) => {
+                const fila = document.createElement('article')
+                fila.classList.add('history-row')
 
-            const botonBorrar = document.createElement('button')
-            botonBorrar.type = 'button'
-            botonBorrar.textContent = 'Borrar'
-            botonBorrar.dataset.id = mensaje.id
-            botonBorrar.classList.add('btn-borrar')
+                const info = document.createElement('span')
+                const textoTelefono = mensaje.telefono ? ` • Tel: ${mensaje.telefono}` : ''
+                const textoLlamar = mensaje.llamar ? ' (Prefiere llamada)' : ''
+                info.textContent = `${mensaje.nombre} (${mensaje.email}${textoTelefono}${textoLlamar}) — [${mensaje.motivo}]: ${mensaje.mensaje}`
 
-            fila.appendChild(info)
-            fila.appendChild(botonBorrar)
-            contenedor.appendChild(fila)
-        })
+                const botonBorrar = document.createElement('button')
+                botonBorrar.type = 'button'
+                botonBorrar.textContent = 'Borrar'
+                botonBorrar.dataset.id = mensaje.id
+                botonBorrar.classList.add('btn-borrar')
+
+                fila.appendChild(info)
+                fila.appendChild(botonBorrar)
+                contenedor.appendChild(fila)
+            })
+        }
+    } catch (error) {
+        console.error(error)
+        contenedor.replaceChildren()
+        mostrarEstadoMensaje(contenedor, 'Error al cargar los mensajes. Comprueba la conexión con el servidor.', true)
     }
 }
 
@@ -481,6 +619,7 @@ export const listenerContacto = () => {
     const form = document.querySelector('#form-contacto')
     const listaMensajes = document.querySelector('#lista-mensajes')
     const contador = document.querySelector('#contador-caracteres')
+    const botonSubmit = form.querySelector('button[type="submit"]')
 
     const inputNombre = document.querySelector('#input-nombre')
     const inputEmail = document.querySelector('#input-email')
@@ -489,7 +628,7 @@ export const listenerContacto = () => {
     const inputMotivo = document.querySelector('#input-motivo')
     const inputMensaje = document.querySelector('#input-mensaje')
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
         e.preventDefault()
 
         let hayErrores = false
@@ -533,23 +672,40 @@ export const listenerContacto = () => {
                 mensaje: inputMensaje.value.trim()
             }
 
-            crear('mensajes', datosMensaje)
+            try {
+                mostrarEstadoMensaje(form, 'Enviando mensaje...')
+                botonSubmit.disabled = true
 
-            form.reset()
-            contador.textContent = `0 / ${inputMensaje.maxLength} caracteres`
-            mostrarMensajes()
+                await crear('mensajes', datosMensaje)
+
+                limpiarEstadoMensaje(form)
+                form.reset()
+                contador.textContent = `0 / ${inputMensaje.maxLength} caracteres`
+                await mostrarMensajes()
+            } catch (error) {
+                console.error(error)
+                mostrarEstadoMensaje(form, 'Error al enviar el mensaje. Tus datos se mantienen en el formulario.', true)
+            } finally {
+                botonSubmit.disabled = false
+            }
         } else {
             primerInputConError.focus()
         }
     })
 
-    listaMensajes.addEventListener('click', (e) => {
+    listaMensajes.addEventListener('click', async (e) => {
         if (e.target.classList.contains('btn-borrar')) {
             const id = e.target.dataset.id
 
             if (confirm('¿Seguro que quieres borrar este mensaje?')) {
-                borrar('mensajes', id)
-                mostrarMensajes()
+                try {
+                    mostrarEstadoMensaje(listaMensajes, 'Borrando mensaje...')
+                    await borrar('mensajes', id)
+                    await mostrarMensajes()
+                } catch (error) {
+                    console.error(error)
+                    mostrarEstadoMensaje(listaMensajes, 'Error al borrar el mensaje en el servidor.', true)
+                }
             }
         }
     })
