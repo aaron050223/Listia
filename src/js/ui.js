@@ -67,9 +67,18 @@ const construirLi = (nombre, segundoParametro, contenedor, stockMinimo) => {
 }
 
 export const pintarProductosPorCategoria = (categorias, productos) => {
-    const contenedor = document.querySelector('.contenedor-principal')
+    const contenedor = document.querySelector('#listado-stock')
+    contenedor.replaceChildren()
+
+    if (productos.length === 0) {
+        mostrarEstadoMensaje(contenedor, 'No se encontraron productos que coincidan con la búsqueda.')
+        return
+    }
 
     categorias.forEach((categoria) => {
+        const productosCategoria = productos.filter((p) => p.categoriaId === categoria.id)
+        if (productosCategoria.length === 0) return
+
         const seccion = document.createElement('section')
         const cabecera = document.createElement('header')
         const tituloCabecera = document.createElement('h2')
@@ -80,28 +89,70 @@ export const pintarProductosPorCategoria = (categorias, productos) => {
 
         tituloCabecera.textContent = categoria.nombre
         tituloCabecera.appendChild(spanCabecera)
-
         cabecera.appendChild(tituloCabecera)
 
         const lista = document.createElement('ul')
         lista.classList = 'lista-productos'
 
-        let contadorProducto = 0
         let contadorProductosCantidad = 0
-        productos.forEach((producto) => {
-            if (producto.categoriaId === categoria.id) {
-                contadorProducto++
-                contadorProductosCantidad = contadorProductosCantidad + producto.stock
-
-                construirLi(producto.nombre, producto.stock, lista, producto.stockMinimo)
-            }
+        productosCategoria.forEach((producto) => {
+            contadorProductosCantidad += producto.stock
+            construirLi(producto.nombre, producto.stock, lista, producto.stockMinimo)
         })
-        spanCabecera.textContent = ` (${contadorProducto} productos) (${contadorProductosCantidad} productos en stock)`
+
+        spanCabecera.textContent = ` (${productosCategoria.length} productos) (${contadorProductosCantidad} productos en stock)`
 
         seccion.appendChild(cabecera)
         seccion.appendChild(lista)
         contenedor.appendChild(seccion)
     })
+}
+
+export const listenerFiltrosStock = (categorias) => {
+    const buscador = document.querySelector('#buscador-stock')
+    const selectCategoria = document.querySelector('#filtro-categoria')
+    const selectOrden = document.querySelector('#orden-stock')
+    const contenedor = document.querySelector('#listado-stock')
+
+    categorias.forEach((categoria) => {
+        const opcion = document.createElement('option')
+        opcion.value = categoria.id
+        opcion.textContent = categoria.nombre
+        selectCategoria.appendChild(opcion)
+    })
+
+    const aplicarFiltros = async () => {
+        const parametros = new URLSearchParams()
+
+        const texto = buscador.value.trim()
+        if (texto) {
+            parametros.set('q', texto)
+        }
+
+        if (selectCategoria.value) {
+            parametros.set('categoriaId', selectCategoria.value)
+        }
+
+        if (selectOrden.value) {
+            const [campo, orden] = selectOrden.value.split('-')
+            parametros.set('_sort', campo)
+            parametros.set('_order', orden)
+        }
+
+        try {
+            mostrarEstadoMensaje(contenedor, 'Buscando productos...')
+            const productosFiltrados = await obtenerTodos('productos', parametros)
+            pintarProductosPorCategoria(categorias, productosFiltrados)
+        } catch (error) {
+            console.error(error)
+            contenedor.replaceChildren()
+            mostrarEstadoMensaje(contenedor, 'Error al filtrar los productos en el servidor.', true)
+        }
+    }
+
+    buscador.addEventListener('input', aplicarFiltros)
+    selectCategoria.addEventListener('change', aplicarFiltros)
+    selectOrden.addEventListener('change', aplicarFiltros)
 }
 
 export const mostrarInfoPedido = async (pedidoId) => {

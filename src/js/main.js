@@ -1,5 +1,5 @@
 import { obtenerTodos } from './almacen.js';
-import { pintarProductosPorCategoria, mostrarPedidos, mostrarAlertaStock, listenerPedido, mostrarPedirPronto, mostrarFechasPedidos, mostrarCajaDiasAnteriores, mostrarUsuarios, listenerPerfil, mostrarMensajes, listenerContacto, mostrarMenuLateral, mostrarAyuda } from './ui.js';
+import { pintarProductosPorCategoria, mostrarPedidos, mostrarAlertaStock, listenerPedido, mostrarPedirPronto, mostrarFechasPedidos, mostrarCajaDiasAnteriores, mostrarUsuarios, listenerPerfil, mostrarMensajes, listenerContacto, mostrarMenuLateral, mostrarAyuda, listenerFiltrosStock } from './ui.js';
 import { listenerNombre, listenerCorreo, listenerContrasena, listenerConfirmarContrasena, listenerFecha, listenerTerminos, listenerTelefono, listenerMotivo, listenerMensaje } from './validacion.js';
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             const categorias = await obtenerTodos('categorias')
             const productos = await obtenerTodos('productos')
             pintarProductosPorCategoria(categorias, productos)
+            listenerFiltrosStock(categorias)
         }
 
         if (ruta.includes('pedidos.html')) {
