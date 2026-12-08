@@ -39,6 +39,8 @@ export const mostrarMenuLateral = (seccionesMenu, seccionSeleccionada) => {
         }
         listaSecciones.appendChild(seccionPulsar)
     })
+
+    actualizarCabeceraSesion()
 }
 
 const construirLi = (nombre, segundoParametro, contenedor, stockMinimo) => {
@@ -465,6 +467,14 @@ export const mostrarUsuarios = async () => {
         const usuarios = await obtenerTodos('usuarios')
         contenedor.replaceChildren()
 
+        const haySesion = sessionStorage.getItem('usuarioActivo') !== null
+
+        if (!haySesion) {
+            const aviso = document.createElement('p')
+            aviso.textContent = 'Inicia sesión para crear, editar o borrar usuarios.'
+            contenedor.appendChild(aviso)
+        }
+
         if (usuarios.length === 0) {
             const vacio = document.createElement('p')
             vacio.textContent = 'No hay usuarios registrados todavía.'
@@ -476,26 +486,29 @@ export const mostrarUsuarios = async () => {
 
                 const info = document.createElement('span')
                 info.textContent = `${usuario.nombre} (${usuario.email}) • Nac: ${usuario.fechaNacimiento}`
-
-                const botones = document.createElement('div')
-                botones.classList.add('usuario-acciones')
-
-                const botonEditar = document.createElement('button')
-                botonEditar.type = 'button'
-                botonEditar.textContent = 'Editar'
-                botonEditar.dataset.id = usuario.id
-                botonEditar.classList.add('btn-editar')
-
-                const botonBorrar = document.createElement('button')
-                botonBorrar.type = 'button'
-                botonBorrar.textContent = 'Borrar'
-                botonBorrar.dataset.id = usuario.id
-                botonBorrar.classList.add('btn-borrar')
-
-                botones.appendChild(botonEditar)
-                botones.appendChild(botonBorrar)
                 fila.appendChild(info)
-                fila.appendChild(botones)
+
+                if (haySesion) {
+                    const botones = document.createElement('div')
+                    botones.classList.add('usuario-acciones')
+
+                    const botonEditar = document.createElement('button')
+                    botonEditar.type = 'button'
+                    botonEditar.textContent = 'Editar'
+                    botonEditar.dataset.id = usuario.id
+                    botonEditar.classList.add('btn-editar')
+
+                    const botonBorrar = document.createElement('button')
+                    botonBorrar.type = 'button'
+                    botonBorrar.textContent = 'Borrar'
+                    botonBorrar.dataset.id = usuario.id
+                    botonBorrar.classList.add('btn-borrar')
+
+                    botones.appendChild(botonEditar)
+                    botones.appendChild(botonBorrar)
+                    fila.appendChild(botones)
+                }
+
                 contenedor.appendChild(fila)
             })
         }
@@ -522,6 +535,11 @@ export const listenerPerfil = () => {
 
     form.addEventListener('submit', async (e) => {
         e.preventDefault()
+
+        if (!sessionStorage.getItem('usuarioActivo')) {
+            mostrarEstadoMensaje(form, 'Debes iniciar sesión para registrar o modificar usuarios.', true)
+            return
+        }
 
         let hayErrores = false
         let primerInputConError = null
@@ -569,6 +587,8 @@ export const listenerPerfil = () => {
                     await actualizar('usuarios', idEditando, datosUsuario)
                     idEditando = null
                     botonSubmit.textContent = 'Continuar'
+                    inputPassword.parentElement.style.display = ''
+                    inputPasswordRepetida.parentElement.style.display = ''
                 } else {
                     await crear('usuarios', datosUsuario)
                 }
@@ -600,6 +620,9 @@ export const listenerPerfil = () => {
                     inputEmail.value = usuario.email
                     inputFecha.value = usuario.fechaNacimiento
                     inputTerminos.checked = usuario.terminos
+
+                    inputPassword.parentElement.style.display = 'none'
+                    inputPasswordRepetida.parentElement.style.display = 'none'
 
                     idEditando = usuario.id
                     botonSubmit.textContent = 'Guardar cambios'
@@ -758,6 +781,119 @@ export const listenerContacto = () => {
                     mostrarEstadoMensaje(listaMensajes, 'Error al borrar el mensaje en el servidor.', true)
                 }
             }
+        }
+    })
+}
+
+export const actualizarCabeceraSesion = () => {
+    const contenedorHeader = document.querySelector('.header-principal')
+    if (!contenedorHeader) return
+
+    let cajaSesion = contenedorHeader.querySelector('#estado-sesion')
+    if (!cajaSesion) {
+        cajaSesion = document.createElement('div')
+        cajaSesion.id = 'estado-sesion'
+        cajaSesion.classList.add('sesion-info')
+        contenedorHeader.appendChild(cajaSesion)
+    }
+
+    cajaSesion.replaceChildren()
+    const usuarioGuardado = sessionStorage.getItem('usuarioActivo')
+
+    if (usuarioGuardado) {
+        const usuario = JSON.parse(usuarioGuardado)
+
+        const textoUsuario = document.createElement('p')
+        textoUsuario.textContent = `Hola, ${usuario.nombre}`
+
+        const botonSalir = document.createElement('button')
+        botonSalir.type = 'button'
+        botonSalir.textContent = 'Cerrar sesión'
+        botonSalir.classList.add('btn-borrar')
+
+        botonSalir.addEventListener('click', async () => {
+            sessionStorage.removeItem('usuarioActivo')
+            actualizarCabeceraSesion()
+            if (document.querySelector('#lista-usuarios')) {
+                await mostrarUsuarios()
+            }
+        })
+
+        cajaSesion.appendChild(textoUsuario)
+        cajaSesion.appendChild(botonSalir)
+    } else {
+        const textoInvitado = document.createElement('p')
+        textoInvitado.textContent = 'Sin sesión iniciada'
+        cajaSesion.appendChild(textoInvitado)
+    }
+}
+
+export const listenerLogin = () => {
+    const formLogin = document.querySelector('#form-login')
+    if (!formLogin) return
+
+    const inputNombre = document.querySelector('#login-nombre')
+    const inputEmail = document.querySelector('#login-email')
+    const errorGeneral = document.querySelector('#error-login-general')
+    const botonSubmit = formLogin.querySelector('button[type="submit"]')
+
+    formLogin.addEventListener('submit', async (e) => {
+        e.preventDefault()
+        errorGeneral.textContent = ''
+
+        let hayErrores = false
+        let primerInputConError = null
+
+        const comprobarCampo = (input, mensajeError) => {
+            const parrafoError = input.parentElement.querySelector('.campo-error')
+            const idError = `error-${input.id}`
+            parrafoError.id = idError
+            input.setAttribute('aria-describedby', idError)
+
+            if (mensajeError !== null) {
+                parrafoError.textContent = mensajeError
+                input.setAttribute('aria-invalid', 'true')
+                hayErrores = true
+                if (primerInputConError === null) primerInputConError = input
+            } else {
+                parrafoError.textContent = ''
+                input.setAttribute('aria-invalid', 'false')
+            }
+        }
+
+        comprobarCampo(inputNombre, validarNombre(inputNombre.value))
+        comprobarCampo(inputEmail, validarCorreo(inputEmail.value))
+
+        if (hayErrores) {
+            primerInputConError.focus()
+            return
+        }
+
+        const parametros = new URLSearchParams()
+        parametros.set('nombre', inputNombre.value.trim())
+        parametros.set('email', inputEmail.value.trim())
+
+        try {
+            mostrarEstadoMensaje(formLogin, 'Comprobando credenciales...')
+            botonSubmit.disabled = true
+
+            const usuariosEncontrados = await obtenerTodos('usuarios', parametros)
+            limpiarEstadoMensaje(formLogin)
+
+            if (usuariosEncontrados.length === 0) {
+                errorGeneral.textContent = 'No existe ningún usuario con ese nombre y correo.'
+                return
+            }
+
+            sessionStorage.setItem('usuarioActivo', JSON.stringify(usuariosEncontrados[0]))
+            formLogin.reset()
+            actualizarCabeceraSesion()
+            await mostrarUsuarios()
+        } catch (error) {
+            console.error(error)
+            mostrarEstadoMensaje(formLogin, 'Error al conectar con el servidor para iniciar sesión.', true)
+        } finally {
+            botonSubmit.disabled = false
         }
     })
 }

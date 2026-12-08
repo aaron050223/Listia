@@ -1,6 +1,6 @@
 import { obtenerTodos } from './almacen.js';
-import { pintarProductosPorCategoria, mostrarPedidos, mostrarAlertaStock, listenerPedido, mostrarPedirPronto, mostrarFechasPedidos, mostrarCajaDiasAnteriores, mostrarUsuarios, listenerPerfil, mostrarMensajes, listenerContacto, mostrarMenuLateral, mostrarAyuda, listenerFiltrosStock } from './ui.js';
-import { listenerNombre, listenerCorreo, listenerContrasena, listenerConfirmarContrasena, listenerFecha, listenerTerminos, listenerTelefono, listenerMotivo, listenerMensaje } from './validacion.js';
+import { pintarProductosPorCategoria, mostrarPedidos, mostrarAlertaStock, listenerPedido, mostrarPedirPronto, mostrarFechasPedidos, mostrarCajaDiasAnteriores, mostrarUsuarios, listenerPerfil, mostrarMensajes, listenerContacto, mostrarMenuLateral, mostrarAyuda, listenerFiltrosStock, listenerLogin } from './ui.js';
+import { listenerNombre, listenerCorreo, listenerContrasena, listenerConfirmarContrasena, listenerFecha, listenerTerminos, listenerTelefono, listenerMotivo, listenerMensaje, listenerLoginNombre, listenerLoginCorreo } from './validacion.js';
 
 document.addEventListener('DOMContentLoaded', async () => {
     const ruta = window.location.pathname
@@ -34,6 +34,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         if (ruta.includes('perfil.html')) {
+            listenerLoginNombre()
+            listenerLoginCorreo()
+            listenerLogin()
             listenerNombre()
             listenerCorreo()
             listenerContrasena()

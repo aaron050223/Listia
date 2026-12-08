@@ -308,3 +308,41 @@ export const listenerMensaje = () => {
         }
     })
 }
+
+export const listenerLoginNombre = () => {
+    const inputLoginNombre = document.querySelector('#login-nombre')
+    if (!inputLoginNombre) return
+    let tocado = false
+
+    inputLoginNombre.addEventListener('blur', () => {
+        tocado = true
+        const error = validarNombre(inputLoginNombre.value)
+        mostrarErrores('login-nombre', error)
+    })
+
+    inputLoginNombre.addEventListener('input', () => {
+        if (tocado === true) {
+            const error = validarNombre(inputLoginNombre.value)
+            mostrarErrores('login-nombre', error)
+        }
+    })
+}
+
+export const listenerLoginCorreo = () => {
+    const inputLoginEmail = document.querySelector('#login-email')
+    if (!inputLoginEmail) return
+    let tocado = false
+
+    inputLoginEmail.addEventListener('blur', () => {
+        tocado = true
+        const error = validarCorreo(inputLoginEmail.value)
+        mostrarErrores('login-email', error)
+    })
+
+    inputLoginEmail.addEventListener('input', () => {
+        if (tocado === true) {
+            const error = validarCorreo(inputLoginEmail.value)
+            mostrarErrores('login-email', error)
+        }
+    })
+}
