@@ -31,3 +31,17 @@
 | **Realizado** | **Alta** | **Accesibilidad y gestión del foco** | Formularios con `novalidate`, atributos `aria-invalid` y `aria-describedby`, foco automático en el primer error y delegación de eventos. |
 
 Considero que cada una de las piezas requieren una prioridad **Alta** ya que se solicitan explicitamente para poder completar la práctica.
+
+## Hito 3
+
+| Estado | Prioridad | Funcionalidad | Descripción |
+| --- | --- | --- | --- |
+| **Realizado** | **Alta** | **Servidor REST (`json-server` + `db.json`)** | Sustitución de `datos.js` y `localStorage` por una API REST falsa en `http://localhost:3000` con todas las colecciones del proyecto. |
+| **Realizado** | **Alta** | **Capa de datos asíncrona (`almacen.js`)** | Reescritura de `obtenerTodos`, `obtenerPorId`, `crear`, `actualizar` y `borrar` con `fetch`, `async/await`, cabeceras JSON y control de errores HTTP (`response.ok`). |
+| **Realizado** | **Alta** | **Estados de red y control de errores** | Indicadores visibles de carga, lista vacía y error de conexión en listado, creación, edición y borrado sin perder los datos del formulario si falla el guardado. |
+| **Realizado** | **Alta** | **Carga de fichero de texto (`ayuda.txt`)** | Lectura mediante `fetch` y `response.text()` para mostrar información de ayuda en `contacto.html`. |
+| **Realizado** | **Alta** | **Búsqueda, filtro y ordenación en servidor (`stock.html`)** | Combinación de búsqueda por texto (`q`), filtro por `categoriaId` y ordenación por stock (`_sort` y `_order`) construida con `URLSearchParams`. |
+| **Realizado** | **Alta** | **Inicio de sesión simulado (`perfil.html`)** | Formulario de acceso con nombre y correo validado con `validacion.js` (`novalidate`, `blur`/`input`, `aria-invalid`) y verificado contra `json-server`. |
+| **Realizado** | **Alta** | **Gestión de sesión en `sessionStorage` y cabecera dinámica** | Persistencia del usuario activo en `sessionStorage`, actualización en tiempo real de la barra lateral con botón de cierre de sesión y restricción de edición/borrado de usuarios. |
+
+Igual que en el hito 2, considero que cada una de las piezas tiene una prioridad alta ya que se exigen en la practica

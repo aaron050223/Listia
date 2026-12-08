@@ -38,3 +38,17 @@
 * **Navegación integrada:** Enlace a la nueva vista añadido en la barra lateral de toda la aplicación.
 * **Formulario de contacto con validación cruzada:** Campos para nombre, correo electrónico, teléfono (opcional, pero obligatorio si se marca la casilla *«Prefiero que me llaméis»*), selector de motivo adaptado a la tienda y área de texto para el mensaje con longitud mínima/máxima y contador de caracteres en tiempo real.
 * **Vista «Mensajes enviados»:** Guardado de mensajes en `localStorage` y renderizado dinámico en pantalla con botón para borrar cada mensaje previa confirmación.
+
+## Hito 3
+
+1. **Stock (`stock.html`)**
+* **Barra de búsqueda, filtro y ordenación en servidor:** Buscador por texto en tiempo real (`q`), desplegable dinámico de categorías (`categoriaId`) y selector de ordenación por unidades en stock (`_sort=stock&_order=asc/desc`), combinados mediante `URLSearchParams` contra `json-server`.
+* **Estado de lista vacía:** Aviso en pantalla cuando ninguna combinación de filtros devuelve resultados.
+
+2. **Perfil de usuario (`perfil.html`) y barra lateral**
+* **Formulario de inicio de sesión:** Acceso mediante nombre de usuario y correo electrónico validados con `validacion.js` y comprobados contra `/usuarios` en el servidor.
+* **Estado de sesión en barra lateral:** Indicador dinámico en la esquina inferior izquierda de todas las vistas que muestra el usuario conectado y el botón *«Cerrar sesión»* sin necesidad de recargar la página.
+* **Control de permisos en interfaz y edición sin contraseña:** Ocultación de botones de edición/borrado y bloqueo de registro cuando no hay sesión iniciada; ocultación de los campos de contraseña al editar un usuario existente.
+
+3. **Contacto (`contacto.html`)**
+* **Ayuda cargada desde fichero de texto:** Lectura asíncrona de `ayuda.txt` con `fetch` y `response.text()`.
