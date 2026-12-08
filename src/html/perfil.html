@@ -19,6 +19,22 @@
             <p class="cabecera-fecha" id="fecha-jornada">Jornada de hoy • 23 de julio</p>
         </header>
 
+        <h2 class="section-divider-title">Iniciar sesión</h2>
+        <section class="form-card" id="caja-login">
+            <form id="form-login" novalidate>
+                <div class="campo-grupo">
+                    <input type="text" id="login-nombre" class="campo-input" placeholder="Nombre de usuario..." aria-label="Nombre de usuario" required>
+                    <p class="campo-error"></p>
+                </div>
+                <div class="campo-grupo">
+                    <input type="email" id="login-email" class="campo-input" placeholder="Correo electrónico..." aria-label="Correo electrónico" required>
+                    <p class="campo-error"></p>
+                </div>
+                <p class="campo-error" id="error-login-general"></p>
+                <button type="submit" class="boton-principal">Entrar</button>
+            </form>
+        </section>
+
         <section class="form-card">
             <form id="form-perfil" novalidate>
                 <div class="campo-grupo">
