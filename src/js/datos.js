@@ -234,9 +234,7 @@ export const accesosRapidos = [
         id: 1,
         tipo: 'alerta',
         titulo: 'Bajo Stock',
-        textoAntes: 'Tienes ',
-        cantidad: productos.filter((p) => p.stock < p.stockMinimo).length,
-        textoDespues: ' productos en bajo stock',
+        textoAntes: `Tienes ${productos.filter((p) => p.stock < p.stockMinimo).length} productos en bajo stock`,
         url: 'stock.html',
         textoEnlace: 'Revisar stock'
     },

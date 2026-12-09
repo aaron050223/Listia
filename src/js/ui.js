@@ -199,17 +199,6 @@ export const mostrarAccionesRapidas = () => {
             parrafo.append(acceso.textoAntes)
         }
 
-        if (acceso.cantidad !== undefined && acceso.cantidad !== null) {
-            const cantidad = document.createElement('strong')
-            cantidad.classList.add('accion-rapida-cantidad')
-            cantidad.textContent = acceso.cantidad
-            parrafo.appendChild(cantidad)
-        }
-
-        if (acceso.textoDespues) {
-            parrafo.append(acceso.textoDespues)
-        }
-
         tarjeta.appendChild(parrafo)
 
         if (acceso.url) {
