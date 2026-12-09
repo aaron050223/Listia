@@ -18,14 +18,29 @@
             display: flex;
             flex-direction: row;
             justify-content: space-between;
+            cursor: pointer;
         }
 
         .borde-verde {
             border: 0.2rem solid var.$color-success;
+
+            transition: background-color 0.25s ease;
+
+            &:hover {
+                background-color: var.$color-terciary;
+                color: var.$color-success;
+            }
         }
 
         .borde-amarillo {
-            border: 0.2rem solid var.$color-on-warning;
+            border: 0.2rem solid var.$color-warning-borde;
+
+            transition: background-color 0.25s ease;
+
+            &:hover {
+                background-color: var.$color-terciary;
+                color: var.$color-warning;
+            }
         }
     }
 
