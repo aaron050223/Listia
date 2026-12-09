@@ -81,7 +81,12 @@ export const mostrarInfoPedido = (pedidoId) => {
 
     const estado = document.createElement('span')
     estado.textContent = pedidoSeleccionado.estado
-    estado.classList.add('status-pending')
+    estado.classList.add('estado-pedido')
+    if (pedidoSeleccionado.estado === 'Entregado') {
+        estado.classList.add('estado-entregado')
+    } else {
+        estado.classList.add('estado-pendiente')
+    }
     estado.id = 'popup-estado'
     cabecera.appendChild(estado)
 
