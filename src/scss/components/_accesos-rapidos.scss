@@ -16,5 +16,33 @@
         margin-block: 1rem;
         padding: 1.5rem;
         border-radius: 1rem;
+
+        .accion-rapida-titulo {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+        }
+
+        .accion-rapida-texto {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+        }
+
+        .accion-rapida-enlace {
+            text-decoration: none;
+            background-color: var.$color-terciary;
+            color: var.$color-on-terciary;
+            width: fit-content;
+            padding: 1rem;
+            border-radius: 1rem;
+
+            transition: background-color 0.25s ease;
+
+            &:hover {
+                background-color: var.$color-secondary;
+                color: var.$color-on-secondary;
+            }
+        }
     }
 }
