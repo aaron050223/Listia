@@ -29,65 +29,15 @@
     }
 
     .tarjeta-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 1rem;
+        margin-bottom: 0;
     }
 
     .tarjeta-titulo {
-        margin: 0;
         font-size: 1.5rem;
-    }
-
-    .estado-pedido {
-        padding: 0.4rem 0.8rem;
-        border-radius: 1rem;
-        font-size: 0.9rem;
-        font-weight: 600;
-    }
-
-    .estado-entregado {
-        background-color: var.$color-success;
-        color: var.$color-on-success;
-    }
-
-    .estado-pendiente {
-        background-color: var.$color-warning;
-        color: var.$color-on-warning;
     }
 
     .popup-fecha-hora {
         margin: 0;
-    }
-
-    .productos-lista {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-    }
-
-    .product-item {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 1rem;
-        padding: 0.75rem 1rem;
-        background-color: var.$background;
-        border-radius: 0.5rem;
-    }
-
-    .product-badge {
-        background-color: var.$color-terciary;
-        color: var.$color-on-terciary;
-        padding: 0.25rem 0.75rem;
-        border-radius: 1rem;
-        font-weight: 600;
-        min-width: 2rem;
-        text-align: center;
     }
 
     .boton-principal {
