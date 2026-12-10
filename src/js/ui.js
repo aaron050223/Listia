@@ -37,6 +37,7 @@ export const pintarProductosPorCategoria = (categorias, productos) => {
                 }
 
                 const nombreProducto = document.createElement('span')
+                nombreProducto.classList.add('nombre-producto')
                 nombreProducto.textContent = producto.nombre
 
                 const stockProducto = document.createElement('span')

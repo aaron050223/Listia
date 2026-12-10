@@ -1,0 +1,67 @@
+@use '../settings/semanticos' as var;
+
+.tarjeta {
+    background-color: var.$color-surface;
+    color: var.$color-on-surface;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    margin-top: 1rem;
+}
+
+.tarjeta-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.tarjeta-titulo {
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.lista-productos, .productos-lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.product-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    background-color: var.$color-primary;
+    color: var.$color-on-primary;
+    border-radius: 0.5rem;
+
+    .nombre-producto {
+        font-weight: bold;
+    }
+}
+
+.product-badge {
+    background-color: var.$color-terciary;
+    color: var.$color-on-terciary;
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+    font-weight: 600;
+    min-width: 2rem;
+    text-align: center;
+}
+
+.low-stock {
+    background-color: var.$color-error;
+    color: var.$color-on-error;
+    border: 0.15rem solid var.$color-on-error;
+
+    .product-badge {
+        background-color: var.$color-on-error;
+        color: var.$color-on-primary;
+    }
+}
