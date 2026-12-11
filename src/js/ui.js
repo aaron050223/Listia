@@ -229,6 +229,7 @@ export const mostrarPedirPronto = (productos) => {
 
             const nombreProducto = document.createElement('span')
             nombreProducto.textContent = producto.nombre
+            nombreProducto.classList.add('nombre-producto')
             productoLi.appendChild(nombreProducto)
 
             const stockProducto = document.createElement('span')
@@ -275,6 +276,7 @@ export const mostrarFechasPedidos = () => {
 
                     const nombreProducto = document.createElement('span')
                     nombreProducto.textContent = producto.nombre
+                    nombreProducto.classList.add('nombre-producto')
                     contenedorProducto.appendChild(nombreProducto)
 
                     const cantidadProducto = document.createElement('span')
@@ -293,21 +295,23 @@ export const mostrarCajaDiasAnteriores = () => {
     const contenedor = document.querySelector('#caja-historial')
     historialCaja.forEach((dia) => {
         const carta = document.createElement('article')
-        carta.classList.add('form-card')
+        carta.classList.add('tarjeta')
+        carta.classList.add('caja-anterior')
 
         const titulo = document.createElement('h2')
         titulo.textContent = dia.fecha
+        titulo.classList.add('fecha-titulo')
         carta.appendChild(titulo)
 
         const lista = document.createElement('ul')
-        lista.classList.add('history-list')
+        lista.classList.add('historico-lista')
 
         const totalCalculado = dia.tarjeta + dia.efectivo - dia.gastos
         const valores = [dia.tarjeta, dia.efectivo, dia.gastos, totalCalculado]
 
         valores.forEach((valor, indice) => {
             const fila = document.createElement('li')
-            fila.classList.add('history-row')
+            fila.classList.add('historico-fila')
 
             if (indice === valores.length - 1) {
                 fila.classList.add('total')
