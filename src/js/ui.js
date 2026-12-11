@@ -41,7 +41,7 @@ export const pintarProductosPorCategoria = (categorias, productos) => {
                 nombreProducto.textContent = producto.nombre
 
                 const stockProducto = document.createElement('span')
-                stockProducto.classList = 'product-badge'
+                stockProducto.classList = 'producto-cantidad'
                 stockProducto.textContent = producto.stock
 
                 productoLi.appendChild(nombreProducto)
@@ -124,7 +124,7 @@ export const mostrarInfoPedido = (pedidoId) => {
         productoLi.appendChild(productoNombre)
 
         const productoCantidad = document.createElement('span')
-        productoCantidad.classList.add('product-badge')
+        productoCantidad.classList.add('producto-cantidad')
         productoCantidad.textContent = producto.cantidad
         productoLi.appendChild(productoCantidad)
     })
@@ -232,7 +232,7 @@ export const mostrarPedirPronto = (productos) => {
             productoLi.appendChild(nombreProducto)
 
             const stockProducto = document.createElement('span')
-            stockProducto.classList.add('product-badge')
+            stockProducto.classList.add('producto-cantidad')
             stockProducto.textContent = producto.stock
             productoLi.appendChild(stockProducto)
 
@@ -278,7 +278,7 @@ export const mostrarFechasPedidos = () => {
                     contenedorProducto.appendChild(nombreProducto)
 
                     const cantidadProducto = document.createElement('span')
-                    cantidadProducto.classList.add('product-badge')
+                    cantidadProducto.classList.add('producto-cantidad')
                     cantidadProducto.textContent = producto.cantidad
                     contenedorProducto.appendChild(cantidadProducto)
 

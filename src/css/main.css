@@ -230,11 +230,11 @@ html {
   font-weight: bold;
 }
 
-.product-badge {
-  background-color: #454A5B;
-  color: #FFFFFF;
-  padding: 0.25rem 0.75rem;
-  border-radius: 1rem;
+.producto-cantidad {
+  background-color: #E4E6EB;
+  color: #202330;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.25rem;
   font-weight: 600;
   min-width: 2rem;
   text-align: center;
@@ -245,9 +245,9 @@ html {
   color: #FF2C2C;
   border: 0.15rem solid #FF2C2C;
 }
-.low-stock .product-badge {
+.low-stock .producto-cantidad {
   background-color: #FF2C2C;
-  color: #FFFFFF;
+  color: #E4E6EB;
 }
 
 .popup-overlay {

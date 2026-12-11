@@ -45,11 +45,11 @@
     }
 }
 
-.product-badge {
-    background-color: var.$color-terciary;
-    color: var.$color-on-terciary;
-    padding: 0.25rem 0.75rem;
-    border-radius: 1rem;
+.producto-cantidad {
+    background-color: var.$background;
+    color: var.$color-primary;
+    padding: 0.50rem 0.75rem;
+    border-radius: 0.25rem;
     font-weight: 600;
     min-width: 2rem;
     text-align: center;
@@ -60,8 +60,8 @@
     color: var.$color-on-error;
     border: 0.15rem solid var.$color-on-error;
 
-    .product-badge {
+    .producto-cantidad {
         background-color: var.$color-on-error;
-        color: var.$color-on-primary;
+        color: var.$background;
     }
 }
