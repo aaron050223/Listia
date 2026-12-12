@@ -1,8 +1,11 @@
 @use '../settings/tipografia' as tipografia;
+@use '../settings/semanticos' as var;
 @use '../tools/mixins' as mix;
 
 .cabecera-pagina {
     @include mix.flex-cabecera-pagina(1rem);
+    color: var.$color-letter;
+
     .cabecera-titulo {
         font-family: tipografia.$fuente-secundaria;
     }

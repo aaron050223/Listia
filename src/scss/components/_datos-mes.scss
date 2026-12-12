@@ -1,5 +1,8 @@
+@use '../settings/semanticos' as var;
+
 .datos-mes {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
+    color: var.$color-letter;
 }

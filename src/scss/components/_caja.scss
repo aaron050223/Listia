@@ -6,6 +6,7 @@
     flex-direction: column;
     align-items: center;
     gap: 1rem;
+    color: var.$color-letter;
 }
 
 .caja-anterior {
@@ -16,6 +17,7 @@
     .fecha-titulo {
         display: flex;
         justify-content: center;
+        color: var.$color-letter;
     }
 
     .historico-lista {
@@ -53,4 +55,5 @@
     margin-top: 1rem;
     font-size: 2rem;
     font-family: tipografia.$fuente-secundaria;
+    color: var.$color-letter;
 }
