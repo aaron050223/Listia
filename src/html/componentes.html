@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Componentes - Gestión</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/main.css">
+</head>
+
+<body>
+
+    <aside class="header-principal">
+        <div class="header-barra">
+            <img src="../../../assets/logo.svg" alt="Logo" class="header-logo">
+            <button type="button" id="btn-menu" class="btn-menu">☰</button>
+        </div>
+        <nav class="menu-nav" id="menu-nav">
+            <a href="index.html" class="menu-link">Menú Principal</a>
+            <a href="stock.html" class="menu-link">Stock</a>
+            <a href="pedidos.html" class="menu-link">Pedidos</a>
+            <a href="caja.html" class="menu-link">Caja</a>
+            <a href="perfil.html" class="menu-link">Perfil de usuario</a>
+            <a href="contacto.html" class="menu-link">Contacto</a>
+            <button type="button" id="btn-tema" class="btn-tema">
+                Modo claro / oscuro
+            </button>
+        </nav>
+    </aside>
+
+    <main class="contenedor-principal">
+        <header class="cabecera-pagina">
+            <h1 class="cabecera-titulo">Página de componentes</h1>
+            <p class="cabecera-fecha">Ejemplos de los componentes de Listia</p>
+        </header>
+
+        <section class="tarjeta">
+            <header class="tarjeta-header">
+                <h2 class="tarjeta-titulo">Navegación lateral / menú</h2>
+            </header>
+            <p>Se muestra en la barra lateral de esta misma página. Incluye logo, enlaces de navegación, estado activo y botón de cambio de tema. En móvil se convierte en una barra superior con botón de hamburguesa.</p>
+        </section>
+
+        <section class="tarjeta">
+            <header class="tarjeta-header">
+                <h2 class="tarjeta-titulo">Cabecera de página</h2>
+            </header>
+            <p>Ejemplo:</p>
+            <div class="tarjeta" style="margin-top: 1rem;">
+                <header class="cabecera-pagina">
+                    <h1 class="cabecera-titulo">Título de página</h1>
+                    <p class="cabecera-fecha">Jornada de hoy • 23 de julio</p>
+                </header>
+            </div>
+        </section>
+
+        <section class="tarjeta">
+            <header class="tarjeta-header">
+                <h2 class="tarjeta-titulo">Bloque de datos resumidos</h2>
+            </header>
+            <section class="lista-datos">
+                <article class="dato-item">
+                    <h3 class="dato-nombre">Tickets emitidos</h3>
+                    <p class="dato-valor">1002 ventas</p>
+                </article>
+                <article class="dato-item">
+                    <h3 class="dato-nombre">Ticket medio</h3>
+                    <p class="dato-valor">12,47 €</p>
+                </article>
+                <article class="dato-item">
+                    <h3 class="dato-nombre">Cobros en efectivo</h3>
+                    <p class="dato-valor">3.410 €</p>
+                </article>
+            </section>
+        </section>
+
+        <section class="tarjeta">
+            <header class="tarjeta-header">
+                <h2 class="tarjeta-titulo">Tarjeta y lista de productos</h2>
+            </header>
+            <ul class="lista-productos">
+                <li class="product-item">
+                    <span class="nombre-producto">Pan de molde</span>
+                    <span class="producto-cantidad">24</span>
+                </li>
+                <li class="product-item">
+                    <span class="nombre-producto">Leche entera</span>
+                    <span class="producto-cantidad">12</span>
+                </li>
+                <li class="product-item low-stock">
+                    <span class="nombre-producto">Huevos (stock bajo)</span>
+                    <span class="producto-cantidad">2</span>
+                </li>
+            </ul>
+        </section>
+
+        <section class="tarjeta">
+            <header class="tarjeta-header">
+                <h2 class="tarjeta-titulo">Pedidos de hoy</h2>
+            </header>
+            <section class="pedidos-hoy">
+                <div class="lista-pedidos">
+                    <article class="order-card borde-verde">
+                        <header class="cabecera-tarjeta-pedido">
+                            <h3>Bimbo</h3>
+                        </header>
+                        <p>Entregado</p>
+                    </article>
+                    <article class="order-card borde-amarillo">
+                        <header class="cabecera-tarjeta-pedido">
+                            <h3>Coca-Cola</h3>
+                        </header>
+                        <p>Pendiente</p>
+                    </article>
+                </div>
+                <a href="pedidos.html" class="enlace-ver-mas">Ver todos los pedidos</a>
+            </section>
+        </section>
+
+        <section class="tarjeta">
+            <header class="tarjeta-header">
+                <h2 class="tarjeta-titulo">Accesos rápidos</h2>
+            </header>
+            <div id="accesos-rapidos" style="margin-top: 0;">
+                <div class="lista-acciones-rapidas">
+                    <article class="accion-rapida-card">
+                        <h3 class="accion-rapida-titulo">Revisar stock</h3>
+                        <p class="accion-rapida-texto">Hay productos con pocas unidades.</p>
+                        <a href="stock.html" class="accion-rapida-enlace">Ir a stock</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="tarjeta">
+            <header class="tarjeta-header">
+                <h2 class="tarjeta-titulo">Ventana de detalle de pedido</h2>
+            </header>
+            <article class="popup-card">
+                <header class="tarjeta-header">
+                    <h2 class="tarjeta-titulo">Bimbo</h2>
+                    <span class="estado-pedido">Entregado</span>
+                </header>
+                <p class="popup-fecha-hora"><strong>Fecha y hora:</strong> 23/07/2026 • 09:30</p>
+                <h3>Productos del pedido:</h3>
+                <ul class="productos-lista">
+                    <li class="product-item">
+                        <span>Pan de molde</span>
+                        <span class="producto-cantidad">10</span>
+                    </li>
+                    <li class="product-item">
+                        <span>Donuts</span>
+                        <span class="producto-cantidad">6</span>
+                    </li>
+                </ul>
+            </article>
+        </section>
+
+        <h2 class="divisor-seccion">Separador de sección</h2>
+
+        <section class="tarjeta" id="introduccion-manual">
+            <h2>Bloque de caja del día</h2>
+            <section class="formulario" style="width: 100%;">
+                <input type="number" class="campo-input" placeholder="Pago en tarjeta...">
+                <input type="number" class="campo-input" placeholder="Pago en efectivo...">
+                <input type="number" class="campo-input" placeholder="Gastos menores...">
+                <button type="button" class="boton-principal">Continuar</button>
+            </section>
+        </section>
+
+        <section class="tarjeta caja-anterior">
+            <header class="tarjeta-header">
+                <h2 class="tarjeta-titulo">Histórico de caja</h2>
+            </header>
+            <p class="fecha-titulo">22/07/2026</p>
+            <ul class="historico-lista">
+                <li class="historico-fila">Tarjeta: 120,00 €</li>
+                <li class="historico-fila">Efectivo: 80,00 €</li>
+                <li class="historico-fila total">Total: 200,00 €</li>
+            </ul>
+        </section>
+
+        <section class="form-tarjeta">
+            <header class="tarjeta-header">
+                <h2 class="tarjeta-titulo">Formulario y tarjeta de formulario/listado</h2>
+            </header>
+            <form class="formulario" novalidate>
+                <label class="campo-grupo">
+                    <input type="text" class="campo-input" placeholder="Nombre..." aria-invalid="true">
+                    <span class="campo-error">El nombre es obligatorio.</span>
+                </label>
+
+                <label class="campo-grupo">
+                    <input type="email" class="campo-input" placeholder="Correo electrónico...">
+                    <span class="campo-error"></span>
+                </label>
+
+                <label class="campo-grupo">
+                    <textarea class="campo-input" placeholder="Escribe tu mensaje..." rows="4"></textarea>
+                    <span class="campo-contador">0 / 200 caracteres</span>
+                    <span class="campo-error"></span>
+                </label>
+
+                <label class="campo-checkbox">
+                    <input type="checkbox" name="terminos">
+                    He leído y acepto
+                    <span class="campo-error"></span>
+                </label>
+
+                <button type="button" class="boton-principal">Enviar</button>
+            </form>
+        </section>
+
+        <h2 class="divisor-seccion">Lista de registros</h2>
+        <section class="form-tarjeta lista-registros">
+            <article class="historico-fila">
+                <span>Ana (ana@email.com) — Mensaje de ejemplo</span>
+                <div class="usuario-acciones">
+                    <button type="button" class="btn-editar">Editar</button>
+                    <button type="button" class="btn-borrar">Borrar</button>
+                </div>
+            </article>
+            <article class="historico-fila">
+                <span>Luis (luis@email.com) — Otro registro</span>
+                <div class="usuario-acciones">
+                    <button type="button" class="btn-editar">Editar</button>
+                    <button type="button" class="btn-borrar">Borrar</button>
+                </div>
+            </article>
+        </section>
+
+    </main>
+
+    <script type="module" src="../js/main.js"></script>
+</body>
+
+</html>
