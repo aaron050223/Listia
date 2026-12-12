@@ -47,7 +47,7 @@
 
 .producto-cantidad {
     background-color: var.$background;
-    color: var.$color-primary;
+    color: var.$color-cantidad;
     padding: 0.50rem 0.75rem;
     border-radius: 0.25rem;
     font-weight: 600;
@@ -62,6 +62,6 @@
 
     .producto-cantidad {
         background-color: var.$color-on-error;
-        color: var.$background;
+        color: var.$color-cantidad-low-stock;
     }
 }

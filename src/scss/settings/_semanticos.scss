@@ -11,7 +11,8 @@
     --form-app: #{p.$gris-100};
     --form-app-text: #{p.$gris-600};
     --color-letter: #{p.$azul-pizarra-700};
-    --color-cantidad: #{p.$azul-pizarra-100};
+    --color-cantidad: #{p.$azul-pizarra-700};
+    --color-cantidad-low-stock: #{p.$azul-pizarra-100};
     --color-button: #{p.$azul-pizarra-700};
 
     --color-surface: #{p.$gris-100};
@@ -41,6 +42,8 @@
     --form-app: #{p.$gris-100};
     --form-app-text: #{p.$gris-600};
     --color-letter: #{p.$gris-0};
+    --color-cantidad: #{p.$azul-pizarra-100};
+    --color-cantidad-low-stock: #{p.$azul-pizarra-100};
     --color-button: #{p.$azul-pizarra-200};
 
     --color-surface: #{p.$gris-900};
@@ -68,6 +71,8 @@ $color-on-terciary: var(--color-on-terciary);
 $form-app: var(--form-app);
 $form-app-text: var(--form-app-text);
 $color-letter: var(--color-letter);
+$color-cantidad: var(--color-cantidad);
+$color-cantidad-low-stock: var(--color-cantidad-low-stock);
 $color-button: var(--color-button);
 $color-surface: var(--color-surface);
 $color-surface-hover: var(--color-surface-hover);
