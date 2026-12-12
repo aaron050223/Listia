@@ -1,0 +1,55 @@
+@use '../settings/semanticos' as var;
+@use '../settings/distancias' as dist;
+
+.lista-productos,
+.productos-lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: dist.$espacio-2xs;
+}
+
+.product-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: dist.$espacio-s;
+    padding: dist.$espacio-xs dist.$espacio-s;
+    background-color: var.$color-primary;
+    color: var.$color-on-primary;
+    border-radius: dist.$radio-m;
+
+    .nombre-producto {
+        font-weight: bold;
+    }
+}
+
+.producto-cantidad {
+    background-color: var.$background;
+    color: var.$color-cantidad;
+    padding: dist.$espacio-2xs dist.$espacio-xs;
+    border-radius: dist.$radio-s;
+    font-weight: 600;
+    min-width: 2rem;
+    text-align: center;
+}
+
+.low-stock {
+    background-color: var.$color-error;
+    color: var.$color-on-error;
+    border: 0.15rem solid var.$color-on-error;
+
+    .producto-cantidad {
+        background-color: var.$color-on-error;
+        color: var.$color-cantidad-low-stock;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

@@ -33,12 +33,6 @@
         }
     }
 
-    @media (max-width: 480px) {
-        .campo-input {
-            padding: dist.$espacio-s;
-        }
-    }
-
     textarea.campo-input {
         resize: vertical;
         min-height: 8rem;
@@ -56,6 +50,43 @@
         color: var.$color-on-surface-variant;
     }
 
+    .campo-error {
+        margin: 0;
+        padding-left: dist.$espacio-3xs;
+        min-height: 1.25rem;
+        font-family: tipografia.$fuente-principal;
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+        color: var.$color-on-error;
+        white-space: pre-line;
+
+        &:empty {
+            min-height: 0;
+        }
+    }
+
+    .campo-checkbox {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: dist.$espacio-xs;
+        font-family: tipografia.$fuente-principal;
+        font-size: 1rem;
+        color: var.$color-on-surface;
+
+        input[type="checkbox"] {
+            width: 1.1rem;
+            height: 1.1rem;
+            accent-color: var.$color-primary;
+            cursor: pointer;
+        }
+
+        .campo-error {
+            flex-basis: 100%;
+            padding-left: 0;
+        }
+    }
+
     .boton-principal {
         border: none;
         outline: none;
@@ -71,6 +102,14 @@
             cursor: pointer;
             background-color: var.$color-terciary;
             color: var.$color-on-terciary;
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .formulario {
+        .campo-input {
+            padding: dist.$espacio-s;
         }
     }
 }

@@ -1,0 +1,10 @@
+@use '../settings/semanticos' as var;
+@use '../settings/distancias' as dist;
+
+#introduccion-manual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: dist.$espacio-s;
+    color: var.$color-letter;
+}

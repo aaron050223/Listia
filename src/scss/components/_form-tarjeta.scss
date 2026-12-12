@@ -1,0 +1,10 @@
+@use '../settings/semanticos' as var;
+@use '../settings/distancias' as dist;
+
+.form-tarjeta {
+    background-color: var.$color-surface;
+    color: var.$color-on-surface;
+    padding: dist.$espacio-m;
+    border-radius: dist.$radio-l;
+    margin-top: dist.$espacio-s;
+}

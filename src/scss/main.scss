@@ -14,11 +14,14 @@
 @use 'components/pedidos-hoy';
 @use 'components/accesos-rapidos';
 @use 'components/tarjeta';
+@use 'components/lista-productos';
 @use 'components/pedido-popup';
-@use 'components/caja';
-@use 'components/formularios';
-@use 'components/errores';
-@use 'components/registros';
+@use 'components/introduccion-caja';
+@use 'components/caja-anterior';
+@use 'components/divisor-seccion';
+@use 'components/form-tarjeta';
+@use 'components/formulario';
+@use 'components/lista-registros';
 
 
 @use 'tools/mixins';
