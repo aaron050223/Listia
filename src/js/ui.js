@@ -352,7 +352,7 @@ export const mostrarUsuarios = () => {
     } else {
         usuarios.forEach((usuario) => {
             const fila = document.createElement('article')
-            fila.classList.add('history-row')
+            fila.classList.add('historico-fila')
 
             const info = document.createElement('span')
             info.textContent = `${usuario.nombre} (${usuario.email}) • Nac: ${usuario.fechaNacimiento}`
@@ -491,7 +491,7 @@ export const mostrarMensajes = () => {
     } else {
         mensajes.forEach((mensaje) => {
             const fila = document.createElement('article')
-            fila.classList.add('history-row')
+            fila.classList.add('historico-fila')
 
             const info = document.createElement('span')
             const textoTelefono = mensaje.telefono ? ` • Tel: ${mensaje.telefono}` : ''

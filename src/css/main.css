@@ -307,42 +307,6 @@ html {
   align-items: center;
   gap: 1rem;
 }
-#introduccion-manual #seccion-caja {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  gap: 1rem;
-}
-#introduccion-manual #seccion-caja .campo-input {
-  padding: 1.5rem;
-  border-radius: 0.5rem;
-  border: none;
-  outline: none;
-  background-color: #E4E6EB;
-  font-size: 1rem;
-  font-family: "Inter", Arial, sans-serif;
-}
-#introduccion-manual #seccion-caja .campo-input::placeholder {
-  color: #212529;
-  font-family: "Inter", Arial, sans-serif;
-  font-size: 1rem;
-}
-#introduccion-manual #seccion-caja .boton-principal {
-  border: none;
-  outline: none;
-  background-color: #202330;
-  color: #FFFFFF;
-  padding: 1rem;
-  font-family: "Inter", Arial, sans-serif;
-  font-size: 1rem;
-  border-radius: 0.5rem;
-  transition: background-color 0.25s ease;
-}
-#introduccion-manual #seccion-caja .boton-principal:hover {
-  cursor: pointer;
-  background-color: #454A5B;
-  color: #FFFFFF;
-}
 
 .caja-anterior {
   display: flex;
@@ -376,6 +340,170 @@ html {
 .caja-anterior .historico-lista .total {
   background-color: #202330;
   color: #FFFFFF;
+}
+
+.divisor-seccion {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  margin-top: 1rem;
+  font-size: 2rem;
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 1rem;
+}
+.formulario .campo-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+.formulario .campo-input {
+  width: 100%;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  border: 2px solid transparent;
+  outline: none;
+  background-color: #E4E6EB;
+  color: #212529;
+  font-size: 1rem;
+  font-family: "Inter", Arial, sans-serif;
+}
+.formulario .campo-input::placeholder {
+  color: #212529;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 1rem;
+}
+.formulario textarea.campo-input {
+  resize: vertical;
+  min-height: 8rem;
+}
+.formulario select.campo-input {
+  cursor: pointer;
+}
+.formulario .campo-contador {
+  margin: 0;
+  padding-left: 0.25rem;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 0.875rem;
+  color: #495057;
+}
+.formulario .boton-principal {
+  border: none;
+  outline: none;
+  background-color: #202330;
+  color: #FFFFFF;
+  padding: 1rem;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 1rem;
+  border-radius: 0.5rem;
+  transition: background-color 0.25s ease;
+}
+.formulario .boton-principal:hover {
+  cursor: pointer;
+  background-color: #454A5B;
+  color: #FFFFFF;
+}
+
+.formulario .campo-error {
+  margin: 0;
+  padding-left: 0.25rem;
+  min-height: 1.25rem;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: #FF2C2C;
+  white-space: pre-line;
+}
+.formulario .campo-error:empty {
+  min-height: 0;
+}
+.formulario .campo-checkbox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 1rem;
+  color: #212529;
+}
+.formulario .campo-checkbox input[type=checkbox] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: #202330;
+  cursor: pointer;
+}
+.formulario .campo-checkbox .campo-error {
+  flex-basis: 100%;
+  padding-left: 0;
+}
+
+.form-card {
+  background-color: #F1F3F5;
+  color: #212529;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  margin-top: 1rem;
+}
+
+.lista-registros {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.lista-registros p {
+  margin: 0;
+  text-align: center;
+  font-family: "Inter", Arial, sans-serif;
+  color: #495057;
+}
+.lista-registros .historico-fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: #202330;
+  color: #FFFFFF;
+  border-radius: 0.5rem;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 1rem;
+  flex-wrap: wrap;
+}
+.lista-registros .usuario-acciones {
+  display: flex;
+  gap: 0.5rem;
+}
+.lista-registros .btn-editar,
+.lista-registros .btn-borrar {
+  border: none;
+  outline: none;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+.lista-registros .btn-editar {
+  background-color: #E4E6EB;
+  color: #202330;
+}
+.lista-registros .btn-editar:hover {
+  background-color: #E9ECEF;
+}
+.lista-registros .btn-borrar {
+  background-color: #FFA0A0;
+  color: #FF2C2C;
+}
+.lista-registros .btn-borrar:hover {
+  background-color: #FF2C2C;
+  color: #E4E6EB;
 }
 
 /*# sourceMappingURL=main.css.map */

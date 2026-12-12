@@ -1,14 +1,7 @@
 @use '../settings/semanticos' as var;
 @use '../settings/tipografia' as tipografia;
 
-#form-perfil {
-    .campo-grupo {
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-        width: 100%;
-    }
-
+.formulario {
     .campo-error {
         margin: 0;
         padding-left: 0.25rem;
@@ -32,5 +25,17 @@
         font-family: tipografia.$fuente-principal;
         font-size: 1rem;
         color: var.$color-on-surface;
+
+        input[type="checkbox"] {
+            width: 1.1rem;
+            height: 1.1rem;
+            accent-color: var.$color-primary;
+            cursor: pointer;
+        }
+
+        .campo-error {
+            flex-basis: 100%;
+            padding-left: 0;
+        }
     }
 }
