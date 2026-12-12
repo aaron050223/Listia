@@ -2,15 +2,6 @@
 @use '../settings/tipografia' as tipografia;
 @use '../settings/distancias' as dist;
 
-.section-divider-title {
-    margin-top: dist.$espacio-m;
-    margin-bottom: dist.$espacio-2xs;
-    text-align: center;
-    font-family: tipografia.$fuente-secundaria;
-    font-size: tipografia.$titulo-grande;
-    color: var.$color-letter;
-}
-
 .form-card {
     background-color: var.$color-surface;
     color: var.$color-on-surface;
