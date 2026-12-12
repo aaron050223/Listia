@@ -1,10 +1,11 @@
 @use '../settings/semanticos' as var;
 @use '../settings/tipografia' as tipografia;
+@use '../settings/distancias' as dist;
 
 .formulario {
     .campo-error {
         margin: 0;
-        padding-left: 0.25rem;
+        padding-left: dist.$espacio-3xs;
         min-height: 1.25rem;
         font-family: tipografia.$fuente-principal;
         font-size: 0.875rem;
@@ -21,7 +22,7 @@
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 0.75rem;
+        gap: dist.$espacio-xs;
         font-family: tipografia.$fuente-principal;
         font-size: 1rem;
         color: var.$color-on-surface;

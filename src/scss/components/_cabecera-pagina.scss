@@ -1,9 +1,10 @@
 @use '../settings/tipografia' as tipografia;
 @use '../settings/semanticos' as var;
 @use '../tools/mixins' as mix;
+@use '../settings/distancias' as dist;
 
 .cabecera-pagina {
-    @include mix.flex-cabecera-pagina(1rem);
+    @include mix.flex-cabecera-pagina(dist.$espacio-s);
     color: var.$color-letter;
 
     .cabecera-titulo {
@@ -14,6 +15,6 @@
 @media (max-width: 768px) {
     .cabecera-pagina {
         align-items: flex-start;
-        gap: 0.5rem;
+        gap: dist.$espacio-2xs;
     }
 }

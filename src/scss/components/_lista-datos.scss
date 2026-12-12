@@ -1,34 +1,35 @@
 @use '../settings/tipografia' as tipografia;
 @use '../settings/semanticos' as var;
+@use '../settings/distancias' as dist;
 
 .lista-datos {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-    gap: 2rem;
-    margin-block: 1rem;
+    gap: dist.$espacio-l;
+    margin-block: dist.$espacio-s;
 
     .dato-item {
         display: flex;
         flex-direction: column;
         justify-content: center;
         align-items: start;
-        gap: 1rem;
+        gap: dist.$espacio-s;
         background-color: var.$color-surface;
         color: var.$color-on-surface;
-        padding: 1.5rem;
-        border-radius: 1rem;
+        padding: dist.$espacio-m;
+        border-radius: dist.$radio-l;
     }
 }
 
 @media (max-width: 768px) {
     .lista-datos {
-        gap: 1rem;
+        gap: dist.$espacio-s;
     }
 }
 
 @media (max-width: 480px) {
     .lista-datos {
         grid-template-columns: 1fr;
-        gap: 0.75rem;
+        gap: dist.$espacio-xs;
     }
 }

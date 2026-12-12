@@ -1,4 +1,6 @@
-@mixin flex-cabecera-pagina($gap: 1rem,) {
+@use '../settings/distancias' as dist;
+
+@mixin flex-cabecera-pagina($gap: dist.$espacio-s) {
     display: flex;
     flex-direction: column;
     gap: $gap;

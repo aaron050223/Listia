@@ -1,8 +1,9 @@
 @use '../settings/semanticos' as var;
+@use '../settings/distancias' as dist;
 
 .datos-mes {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: dist.$espacio-2xs;
     color: var.$color-letter;
 }

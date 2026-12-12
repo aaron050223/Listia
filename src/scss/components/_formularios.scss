@@ -1,23 +1,24 @@
 @use '../settings/semanticos' as var;
 @use '../settings/tipografia' as tipografia;
+@use '../settings/distancias' as dist;
 
 .formulario {
     display: flex;
     flex-direction: column;
     width: 100%;
-    gap: 1rem;
+    gap: dist.$espacio-s;
 
     .campo-grupo {
         display: flex;
         flex-direction: column;
-        gap: 0.5rem;
+        gap: dist.$espacio-2xs;
         width: 100%;
     }
 
     .campo-input {
         width: 100%;
-        padding: 1.5rem;
-        border-radius: 0.5rem;
+        padding: dist.$espacio-m;
+        border-radius: dist.$radio-m;
         border: 2px solid transparent;
         outline: none;
         background-color: var.$background;
@@ -34,7 +35,7 @@
 
     @media (max-width: 480px) {
         .campo-input {
-            padding: 1rem;
+            padding: dist.$espacio-s;
         }
     }
 
@@ -49,7 +50,7 @@
 
     .campo-contador {
         margin: 0;
-        padding-left: 0.25rem;
+        padding-left: dist.$espacio-3xs;
         font-family: tipografia.$fuente-principal;
         font-size: 0.875rem;
         color: var.$color-on-surface-variant;
@@ -60,10 +61,10 @@
         outline: none;
         background-color: var.$color-primary;
         color: var.$color-on-primary;
-        padding: 1rem;
+        padding: dist.$espacio-s;
         font-family: tipografia.$fuente-principal;
         font-size: 1rem;
-        border-radius: 0.5rem;
+        border-radius: dist.$radio-m;
         transition: background-color 0.25s ease;
 
         &:hover {
