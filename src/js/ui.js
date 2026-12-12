@@ -613,3 +613,16 @@ export const listenerTema = () => {
         localStorage.setItem('tema', nuevoTema)
     })
 }
+
+export const listenerMenu = () => {
+    const botonMenu = document.querySelector('#btn-menu')
+    const menuNav = document.querySelector('#menu-nav')
+
+    if (!botonMenu || !menuNav) return
+
+    botonMenu.addEventListener('click', () => {
+        const abierto = menuNav.classList.toggle('activo')
+        botonMenu.setAttribute('aria-expanded', abierto)
+        botonMenu.textContent = abierto ? '✕' : '☰'
+    })
+}

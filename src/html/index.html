@@ -17,8 +17,11 @@
 <body>
 
     <aside class="header-principal">
-        <img src="../../../assets/logo.svg" alt="Logo" class="header-logo">
-        <nav class="menu-nav">
+        <div class="header-barra">
+            <img src="../../../assets/logo.svg" alt="Logo" class="header-logo">
+            <button type="button" id="btn-menu" class="btn-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-nav">☰</button>
+        </div>
+        <nav class="menu-nav" id="menu-nav">
             <a href="index.html" class="menu-link activo">Menú Principal</a>
             <a href="stock.html" class="menu-link">Stock</a>
             <a href="pedidos.html" class="menu-link">Pedidos</a>

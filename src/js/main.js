@@ -1,5 +1,5 @@
 import { categorias, productos } from './datos.js';
-import { pintarProductosPorCategoria, mostrarPedidos, mostrarAccionesRapidas, listenerPedido, mostrarPedirPronto, mostrarFechasPedidos, mostrarCajaDiasAnteriores, mostrarUsuarios, listenerPerfil, mostrarMensajes, listenerContacto, aplicarTemaGuardado, listenerTema } from './ui.js';
+import { pintarProductosPorCategoria, mostrarPedidos, mostrarAccionesRapidas, listenerPedido, mostrarPedirPronto, mostrarFechasPedidos, mostrarCajaDiasAnteriores, mostrarUsuarios, listenerPerfil, mostrarMensajes, listenerContacto, aplicarTemaGuardado, listenerTema, listenerMenu } from './ui.js';
 import { listenerNombre, listenerCorreo, listenerContrasena, listenerConfirmarContrasena, listenerFecha, listenerTerminos, listenerTelefono, listenerMotivo, listenerMensaje } from './validacion.js';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     aplicarTemaGuardado()
     listenerTema()
+    listenerMenu()
 
     const ruta = window.location.pathname
 
