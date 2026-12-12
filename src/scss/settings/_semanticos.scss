@@ -1,65 +1,40 @@
 @use 'primitivos' as p;
 
 :root {
-    --color-primary: #{p.$azul-pizarra-700};
-    --color-on-primary: #{p.$gris-0};
-    --color-secondary: #{p.$azul-pizarra-500};
-    --color-on-secondary: #{p.$gris-0};
-    --color-terciary: #{p.$azul-pizarra-600};
-    --color-on-terciary: #{p.$gris-0};
+    color-scheme: light;
 
-    --form-app: #{p.$gris-100};
-    --form-app-text: #{p.$gris-600};
-    --color-letter: #{p.$azul-pizarra-700};
-    --color-cantidad: #{p.$azul-pizarra-700};
-    --color-cantidad-low-stock: #{p.$azul-pizarra-100};
-    --color-button: #{p.$azul-pizarra-700};
+    --color-primary: light-dark(#{p.$azul-pizarra-700}, #{p.$azul-pizarra-600});
+    --color-on-primary: light-dark(#{p.$gris-0}, #{p.$gris-0});
+    --color-secondary: light-dark(#{p.$azul-pizarra-500}, #{p.$azul-pizarra-300});
+    --color-on-secondary: light-dark(#{p.$gris-0}, #{p.$azul-pizarra-900});
+    --color-terciary: light-dark(#{p.$azul-pizarra-600}, #{p.$azul-pizarra-400});
+    --color-on-terciary: light-dark(#{p.$gris-0}, #{p.$azul-pizarra-900});
 
-    --color-surface: #{p.$gris-100};
-    --color-surface-hover: #{p.$gris-200};
-    --color-on-surface: #{p.$gris-900};
-    --color-on-surface-variant: #{p.$gris-700};
+    --form-app: light-dark(#{p.$gris-100}, #{p.$gris-100});
+    --form-app-text: light-dark(#{p.$gris-600}, #{p.$gris-600});
+    --color-letter: light-dark(#{p.$azul-pizarra-700}, #{p.$gris-0});
+    --color-button: light-dark(#{p.$azul-pizarra-700}, #{p.$azul-pizarra-200});
+    --color-cantidad: light-dark(#{p.$azul-pizarra-700}, #{p.$azul-pizarra-100});
+    --color-cantidad-low-stock: light-dark(#{p.$azul-pizarra-100}, #{p.$azul-pizarra-100});
 
-    --color-error: #{p.$rojo-300};
-    --color-on-error: #{p.$rojo-500};
-    --color-success: #{p.$verde-300};
-    --color-on-success: #{p.$verde-500};
-    --color-warning: #{p.$amarillo-100};
-    --color-on-warning: #{p.$amarillo-600};
-    --color-warning-borde: #{p.$amarillo-500};
+    --color-surface: light-dark(#{p.$gris-100}, #{p.$gris-900});
+    --color-surface-hover: light-dark(#{p.$gris-200}, #{p.$gris-800});
+    --color-on-surface: light-dark(#{p.$gris-900}, #{p.$gris-50});
+    --color-on-surface-variant: light-dark(#{p.$gris-700}, #{p.$gris-400});
 
-    --background: #{p.$azul-pizarra-100};
+    --color-error: light-dark(#{p.$rojo-300}, #{p.$rojo-300});
+    --color-on-error: light-dark(#{p.$rojo-500}, #{p.$rojo-500});
+    --color-success: light-dark(#{p.$verde-300}, #{p.$verde-300});
+    --color-on-success: light-dark(#{p.$verde-500}, #{p.$verde-500});
+    --color-warning: light-dark(#{p.$amarillo-100}, #{p.$amarillo-200});
+    --color-on-warning: light-dark(#{p.$amarillo-600}, #{p.$amarillo-600});
+    --color-warning-borde: light-dark(#{p.$amarillo-500}, #{p.$amarillo-500});
+
+    --background: light-dark(#{p.$azul-pizarra-100}, #{p.$azul-pizarra-900});
 }
 
 [data-theme="dark"] {
-    --color-primary: #{p.$azul-pizarra-600};
-    --color-on-primary: #{p.$gris-0};
-    --color-secondary: #{p.$azul-pizarra-300};
-    --color-on-secondary: #{p.$azul-pizarra-900};
-    --color-terciary: #{p.$azul-pizarra-400};
-    --color-on-terciary: #{p.$azul-pizarra-900};
-
-    --form-app: #{p.$gris-100};
-    --form-app-text: #{p.$gris-600};
-    --color-letter: #{p.$gris-0};
-    --color-cantidad: #{p.$azul-pizarra-100};
-    --color-cantidad-low-stock: #{p.$azul-pizarra-100};
-    --color-button: #{p.$azul-pizarra-200};
-
-    --color-surface: #{p.$gris-900};
-    --color-surface-hover: #{p.$gris-800};
-    --color-on-surface: #{p.$gris-50};
-    --color-on-surface-variant: #{p.$gris-400};
-
-    --color-error: #{p.$rojo-300};
-    --color-on-error: #{p.$rojo-500};
-    --color-success: #{p.$verde-300};
-    --color-on-success: #{p.$verde-500};
-    --color-warning: #{p.$amarillo-200};
-    --color-on-warning: #{p.$amarillo-600};
-    --color-warning-borde: #{p.$amarillo-500};
-
-    --background: #{p.$azul-pizarra-900};
+    color-scheme: dark;
 }
 
 $color-primary: var(--color-primary);
@@ -71,9 +46,9 @@ $color-on-terciary: var(--color-on-terciary);
 $form-app: var(--form-app);
 $form-app-text: var(--form-app-text);
 $color-letter: var(--color-letter);
+$color-button: var(--color-button);
 $color-cantidad: var(--color-cantidad);
 $color-cantidad-low-stock: var(--color-cantidad-low-stock);
-$color-button: var(--color-button);
 $color-surface: var(--color-surface);
 $color-surface-hover: var(--color-surface-hover);
 $color-on-surface: var(--color-on-surface);
