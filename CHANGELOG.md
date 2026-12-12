@@ -17,3 +17,9 @@ Tambien la he usado para el apartado de comparar mi app con tecnologias similare
 ### Ayuda en el desarrollo
 
 He usado la IA para tener el código de las diferentes saturaciones de los colores que iba a usar en mi proyecto (Gemini). Tambien use la de Figma para que me ayudara a colocar de forma visual mi guía de estilo.
+
+# ORBITA 3
+
+## Uso de IA
+
+La he usado para añadir tokens de distancias y aplicarlos en el proyecto, para pasar los colores semánticos a modo claro/oscuro usando `light-dark()` y para mejorar la parte responsive de la web.

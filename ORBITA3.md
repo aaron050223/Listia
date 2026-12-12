@@ -4,8 +4,8 @@
 
 | Qué | Enlace |
 |---|---|
-| Aplicación publicada | |
-| Página de componentes | |
+| Aplicación publicada | [Clic](https://aaron050223.github.io/Listia/src/html/index.html) |
+| Página de componentes | [componentes.html](./src/html/componentes.html) |
 | Archivo de Figma (versión "Entrega Órbita 2") | [Prototipo](https://www.figma.com/proto/esyQogkhfjix5dZU9Xqcto/Mockup?node-id=107-2523&sublayer-id=I110-412%3B110-389&viewport=26%2C-679%2C0.34&t=1ANR0KatER46aZzd-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=15%3A50&show-proto-sidebar=1&page-id=0%3A1) y [Mockup](https://www.figma.com/design/esyQogkhfjix5dZU9Xqcto/Mockup?node-id=110-412&sublayer-id=I110-412%3B110-389&t=3oCHKpxS03DFQn9L-1) |
 
 ## Decisiones
@@ -62,12 +62,27 @@ Uso Sass con parciales y módulos (@use) organizados por capas tipo ITCSS: setti
 **Diseño adaptable.** Dónde están tus breakpoints y por qué, y qué componente usa la container query.
 
 Breakpoints:
-- **`1024px`**: la barra lateral (`.header-principal`) se hace más compacta y el layout del `body` pasa de `20rem 1fr` a `16rem 1fr` para dejar más espacio al contenido.
+- **`1024px`**: la barra lateral se hace más compacta y el layout del `body` pasa de `20rem 1fr` a `16rem 1fr` para dejar más espacio al contenido.
 - **`768px`**: la barra lateral pasa a la parte superior. En móvil se muestra una barra superior con el logo a la izquierda y el botón hamburguesa a la derecha; el menú se despliega en columna al pulsarlo. El contenido principal pasa a ocupar el 100% del ancho. Además se ajustan paddings y la tarjeta de accesos rápidos pasa a una sola columna.
-- **`480px`**: se simplifican rejillas y elementos con contenido para evitar desbordes (por ejemplo `.lista-datos` y `.lista-pedidos` pasan a 1 columna, `.product-item` y `.historico-fila` se apilan, y se reducen paddings en formularios/tarjetas/contenedor).
+- **`480px`**: se simplifican elementos con contenido para evitar desbordes (por ejemplo `.lista-datos` y `.lista-pedidos` pasan a 1 columna).
 
 **Modo oscuro.** Qué colores ajustaste al comprobar las pantallas en oscuro.
+
+Implementé el modo oscuro con tokens semánticos en `_semanticos.scss` usando `light-dark()`:
+- `:root` define `color-scheme: light` y los tokens con valor claro/oscuro.
+- `[data-theme="dark"]` activa `color-scheme: dark`.
+
+Colores/tokens ajustados para oscuro (pares claro/oscuro):
+- Fondos y superficies: `--background`, `--color-surface`, `--color-surface-hover`.
+- Texto: `--color-letter`, `--color-on-surface`, `--color-on-surface-variant`.
+- Colores principales: `--color-primary/secondary/terciary` y sus `--color-on-...`.
+- Colores de estado y apoyo: `--color-error/on-error`, `--color-success/on-success`, `--color-warning/on-warning/on-warning-borde`, `--color-cantidad*`.
+
+Ajustes al comprobar pantallas:
+- Detecté textos que no tenían color semántico y no se veían bien en fondo oscuro. Añadí/ajusté color semántico (`$color-letter`) en componentes como `body`, `.cabecera-pagina`, `.datos-mes`, `.pedidos-hoy`, `#accesos-rapidos`, `#introduccion-manual`, `.fecha-titulo` y `.divisor-seccion`.
 
 ## Uso de IA y pendientes
 
 Cómo has usado la IA (el detalle, en el `CHANGELOG.md`) y qué ha quedado sin terminar.
+
+- He usado la IA para refactorizar en el último momento los radios y distancias de los elementos. Al principio estaba usando las variables (como en los colores) pero estaba tardando más de lo que me hubiera gustado, así que opte por escribir yo manualmente los numeros en el scss y cuando lo tenía a mi gusto lo refactoricé usando IA para usar variables y no números fijos.
