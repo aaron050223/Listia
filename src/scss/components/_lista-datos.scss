@@ -19,3 +19,16 @@
         border-radius: 1rem;
     }
 }
+
+@media (max-width: 768px) {
+    .lista-datos {
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .lista-datos {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+}

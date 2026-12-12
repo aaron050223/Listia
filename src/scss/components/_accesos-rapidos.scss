@@ -8,6 +8,12 @@
     gap: 1rem;
     color: var.$color-letter;
 
+    .lista-acciones-rapidas {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
     .accion-rapida-card {
         background-color: var.$color-surface;
         color: var.$color-on-surface;
@@ -44,6 +50,19 @@
             &:hover {
                 background-color: var.$color-secondary;
                 color: var.$color-on-secondary;
+            }
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    #accesos-rapidos {
+        .accion-rapida-card {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+
+            .accion-rapida-enlace {
+                justify-self: start;
             }
         }
     }

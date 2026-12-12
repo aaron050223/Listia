@@ -14,6 +14,7 @@
     align-items: center;
     gap: 1rem;
     margin-bottom: 1rem;
+    flex-wrap: wrap;
 }
 
 .tarjeta-titulo {
@@ -42,6 +43,23 @@
 
     .nombre-producto {
         font-weight: bold;
+    }
+}
+
+@media (max-width: 768px) {
+    .tarjeta {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .tarjeta-header {
+        align-items: flex-start;
+    }
+
+    .product-item {
+        flex-direction: column;
+        align-items: flex-start;
     }
 }
 

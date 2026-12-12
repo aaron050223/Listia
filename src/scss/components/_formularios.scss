@@ -32,6 +32,12 @@
         }
     }
 
+    @media (max-width: 480px) {
+        .campo-input {
+            padding: 1rem;
+        }
+    }
+
     textarea.campo-input {
         resize: vertical;
         min-height: 8rem;

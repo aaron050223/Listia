@@ -10,3 +10,10 @@
         font-family: tipografia.$fuente-secundaria;
     }
 }
+
+@media (max-width: 768px) {
+    .cabecera-pagina {
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+}
