@@ -588,3 +588,28 @@ export const listenerContacto = () => {
         }
     })
 }
+
+export const aplicarTemaGuardado = () => {
+    const temaGuardado = localStorage.getItem('tema')
+    const prefiereOscuro = window.matchMedia('(prefers-color-scheme: dark)').matches
+
+    if (temaGuardado === 'dark' || (!temaGuardado && prefiereOscuro)) {
+        document.documentElement.setAttribute('data-theme', 'dark')
+    } else {
+        document.documentElement.setAttribute('data-theme', 'light')
+    }
+}
+
+export const listenerTema = () => {
+    const botonTema = document.querySelector('#btn-tema')
+    if (!botonTema) return
+
+    botonTema.addEventListener('click', () => {
+        const html = document.documentElement
+        const esOscuro = html.getAttribute('data-theme') === 'dark'
+        const nuevoTema = esOscuro ? 'light' : 'dark'
+
+        html.setAttribute('data-theme', nuevoTema)
+        localStorage.setItem('tema', nuevoTema)
+    })
+}
