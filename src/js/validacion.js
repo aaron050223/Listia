@@ -107,12 +107,14 @@ export const validarMensaje = (mensaje, minLongitud, maxLongitud) => {
     return null
 }
 
-const mostrarErrores = (idInput, mensaje) => {
-    const input = document.getElementById(idInput)
-    const contenedor = input.closest('.campo-grupo, .campo-checkbox')
-    const elementoError = contenedor.querySelector('.campo-error')
+const mostrarErrores = (input, mensaje) => {
+    if (!input) return
 
-    const idError = `error-${idInput}`
+    const contenedor = input.closest('.campo-grupo, .campo-checkbox')
+    const elementoError = contenedor?.querySelector('.campo-error')
+    if (!elementoError) return
+
+    const idError = `error-${input.id}`
     elementoError.id = idError
     input.setAttribute('aria-describedby', idError)
 
@@ -125,178 +127,187 @@ const mostrarErrores = (idInput, mensaje) => {
     }
 }
 
-export const listenerNombre = () => {
-    const inputNombre = document.querySelector('#input-nombre')
+export const listenerNombre = (raiz = document) => {
+    const inputNombre = raiz.querySelector('#input-nombre')
+    if (!inputNombre) return
     let tocado = false
 
     inputNombre.addEventListener('blur', () => {
         tocado = true
         const error = validarNombre(inputNombre.value)
-        mostrarErrores('input-nombre', error)
+        mostrarErrores(inputNombre, error)
     })
 
     inputNombre.addEventListener('input', () => {
         if (tocado === true) {
             const error = validarNombre(inputNombre.value)
-            mostrarErrores('input-nombre', error)
+            mostrarErrores(inputNombre, error)
         }
     })
 }
 
-export const listenerCorreo = () => {
-    const inputEmail = document.querySelector('#input-email')
+export const listenerCorreo = (raiz = document) => {
+    const inputEmail = raiz.querySelector('#input-email')
+    if (!inputEmail) return
     let tocado = false
 
     inputEmail.addEventListener('blur', () => {
         tocado = true
         const error = validarCorreo(inputEmail.value)
-        mostrarErrores('input-email', error)
+        mostrarErrores(inputEmail, error)
     })
 
     inputEmail.addEventListener('input', () => {
         if (tocado === true) {
             const error = validarCorreo(inputEmail.value)
-            mostrarErrores('input-email', error)
+            mostrarErrores(inputEmail, error)
         }
     })
 }
 
-export const listenerContrasena = () => {
-    const inputPassword = document.querySelector('#input-password')
-    const inputPasswordRepeat = document.querySelector('#input-password-repeat')
+export const listenerContrasena = (raiz = document) => {
+    const inputPassword = raiz.querySelector('#input-password')
+    if (!inputPassword) return
+    const inputPasswordRepeat = raiz.querySelector('#input-password-repeat')
     let tocado = false
 
     inputPassword.addEventListener('blur', () => {
         tocado = true
         const error = validarContrasena(inputPassword.value, inputPassword.minLength)
-        mostrarErrores('input-password', error)
+        mostrarErrores(inputPassword, error)
 
-        if (inputPasswordRepeat.value !== '') {
+        if (inputPasswordRepeat && inputPasswordRepeat.value !== '') {
             const errorRepetida = validarConfirmarContrasena(inputPassword.value, inputPasswordRepeat.value)
-            mostrarErrores('input-password-repeat', errorRepetida)
+            mostrarErrores(inputPasswordRepeat, errorRepetida)
         }
     })
 
     inputPassword.addEventListener('input', () => {
         if (tocado === true) {
             const error = validarContrasena(inputPassword.value, inputPassword.minLength)
-            mostrarErrores('input-password', error)
+            mostrarErrores(inputPassword, error)
 
-            if (inputPasswordRepeat.value !== '') {
+            if (inputPasswordRepeat && inputPasswordRepeat.value !== '') {
                 const errorRepetida = validarConfirmarContrasena(inputPassword.value, inputPasswordRepeat.value)
-                mostrarErrores('input-password-repeat', errorRepetida)
+                mostrarErrores(inputPasswordRepeat, errorRepetida)
             }
         }
     })
 }
 
-export const listenerConfirmarContrasena = () => {
-    const inputPassword = document.querySelector('#input-password')
-    const inputPasswordRepeat = document.querySelector('#input-password-repeat')
+export const listenerConfirmarContrasena = (raiz = document) => {
+    const inputPassword = raiz.querySelector('#input-password')
+    const inputPasswordRepeat = raiz.querySelector('#input-password-repeat')
+    if (!inputPassword || !inputPasswordRepeat) return
     let tocado = false
 
     inputPasswordRepeat.addEventListener('blur', () => {
         tocado = true
         const error = validarConfirmarContrasena(inputPassword.value, inputPasswordRepeat.value)
-        mostrarErrores('input-password-repeat', error)
+        mostrarErrores(inputPasswordRepeat, error)
     })
 
     inputPasswordRepeat.addEventListener('input', () => {
         if (tocado === true) {
             const error = validarConfirmarContrasena(inputPassword.value, inputPasswordRepeat.value)
-            mostrarErrores('input-password-repeat', error)
+            mostrarErrores(inputPasswordRepeat, error)
         }
     })
 }
 
-export const listenerFecha = () => {
-    const inputFecha = document.querySelector('#input-fecha')
+export const listenerFecha = (raiz = document) => {
+    const inputFecha = raiz.querySelector('#input-fecha')
+    if (!inputFecha) return
     let tocado = false
 
     inputFecha.addEventListener('blur', () => {
         tocado = true
         const error = validarFecha(inputFecha.value)
-        mostrarErrores('input-fecha', error)
+        mostrarErrores(inputFecha, error)
     })
 
     inputFecha.addEventListener('input', () => {
         if (tocado === true) {
             const error = validarFecha(inputFecha.value)
-            mostrarErrores('input-fecha', error)
+            mostrarErrores(inputFecha, error)
         }
     })
 }
 
-export const listenerTerminos = () => {
-    const inputTerminos = document.querySelector('#input-terminos')
+export const listenerTerminos = (raiz = document) => {
+    const inputTerminos = raiz.querySelector('#input-terminos')
+    if (!inputTerminos) return
     let tocado = false
 
     inputTerminos.addEventListener('blur', () => {
         tocado = true
         const error = validarTerminos(inputTerminos.checked)
-        mostrarErrores('input-terminos', error)
+        mostrarErrores(inputTerminos, error)
     })
 
     inputTerminos.addEventListener('input', () => {
         if (tocado === true) {
             const error = validarTerminos(inputTerminos.checked)
-            mostrarErrores('input-terminos', error)
+            mostrarErrores(inputTerminos, error)
         }
     })
 }
 
-export const listenerTelefono = () => {
-    const inputTelefono = document.querySelector('#input-telefono')
-    const inputLlamar = document.querySelector('#input-llamar')
+export const listenerTelefono = (raiz = document) => {
+    const inputTelefono = raiz.querySelector('#input-telefono')
+    const inputLlamar = raiz.querySelector('#input-llamar')
+    if (!inputTelefono || !inputLlamar) return
     let tocado = false
 
     inputTelefono.addEventListener('blur', () => {
         tocado = true
         const error = validarTelefono(inputTelefono.value, inputLlamar.checked)
-        mostrarErrores('input-telefono', error)
+        mostrarErrores(inputTelefono, error)
     })
 
     inputTelefono.addEventListener('input', () => {
         if (tocado === true) {
             const error = validarTelefono(inputTelefono.value, inputLlamar.checked)
-            mostrarErrores('input-telefono', error)
+            mostrarErrores(inputTelefono, error)
         }
     })
 
     inputLlamar.addEventListener('change', () => {
         tocado = true
         const error = validarTelefono(inputTelefono.value, inputLlamar.checked)
-        mostrarErrores('input-telefono', error)
+        mostrarErrores(inputTelefono, error)
     })
 }
 
-export const listenerMotivo = () => {
-    const inputMotivo = document.querySelector('#input-motivo')
+export const listenerMotivo = (raiz = document) => {
+    const inputMotivo = raiz.querySelector('#input-motivo')
+    if (!inputMotivo) return
     let tocado = false
 
     inputMotivo.addEventListener('blur', () => {
         tocado = true
         const error = validarMotivo(inputMotivo.value)
-        mostrarErrores('input-motivo', error)
+        mostrarErrores(inputMotivo, error)
     })
 
     inputMotivo.addEventListener('change', () => {
         if (tocado === true) {
             const error = validarMotivo(inputMotivo.value)
-            mostrarErrores('input-motivo', error)
+            mostrarErrores(inputMotivo, error)
         }
     })
 }
 
-export const listenerMensaje = () => {
-    const inputMensaje = document.querySelector('#input-mensaje')
-    const contador = document.querySelector('#contador-caracteres')
+export const listenerMensaje = (raiz = document) => {
+    const inputMensaje = raiz.querySelector('#input-mensaje')
+    const contador = raiz.querySelector('#contador-caracteres')
+    if (!inputMensaje || !contador) return
     let tocado = false
 
     inputMensaje.addEventListener('blur', () => {
         tocado = true
         const error = validarMensaje(inputMensaje.value, inputMensaje.minLength, inputMensaje.maxLength)
-        mostrarErrores('input-mensaje', error)
+        mostrarErrores(inputMensaje, error)
     })
 
     inputMensaje.addEventListener('input', () => {
@@ -304,45 +315,45 @@ export const listenerMensaje = () => {
 
         if (tocado === true) {
             const error = validarMensaje(inputMensaje.value, inputMensaje.minLength, inputMensaje.maxLength)
-            mostrarErrores('input-mensaje', error)
+            mostrarErrores(inputMensaje, error)
         }
     })
 }
 
-export const listenerLoginNombre = () => {
-    const inputLoginNombre = document.querySelector('#login-nombre')
+export const listenerLoginNombre = (raiz = document) => {
+    const inputLoginNombre = raiz.querySelector('#login-nombre')
     if (!inputLoginNombre) return
     let tocado = false
 
     inputLoginNombre.addEventListener('blur', () => {
         tocado = true
         const error = validarNombre(inputLoginNombre.value)
-        mostrarErrores('login-nombre', error)
+        mostrarErrores(inputLoginNombre, error)
     })
 
     inputLoginNombre.addEventListener('input', () => {
         if (tocado === true) {
             const error = validarNombre(inputLoginNombre.value)
-            mostrarErrores('login-nombre', error)
+            mostrarErrores(inputLoginNombre, error)
         }
     })
 }
 
-export const listenerLoginCorreo = () => {
-    const inputLoginEmail = document.querySelector('#login-email')
+export const listenerLoginCorreo = (raiz = document) => {
+    const inputLoginEmail = raiz.querySelector('#login-email')
     if (!inputLoginEmail) return
     let tocado = false
 
     inputLoginEmail.addEventListener('blur', () => {
         tocado = true
         const error = validarCorreo(inputLoginEmail.value)
-        mostrarErrores('login-email', error)
+        mostrarErrores(inputLoginEmail, error)
     })
 
     inputLoginEmail.addEventListener('input', () => {
         if (tocado === true) {
             const error = validarCorreo(inputLoginEmail.value)
-            mostrarErrores('login-email', error)
+            mostrarErrores(inputLoginEmail, error)
         }
     })
 }

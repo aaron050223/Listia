@@ -1,39 +1,7 @@
-<!DOCTYPE html>
-<html lang="es">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perfil de usuario - Gestión</title>
-    <link rel="stylesheet" href="../css/main.css">
-</head>
-
-<body>
-
-    <aside class="header-principal">
-        
-    </aside>
-    <main class="contenedor-principal">
         <header class="cabecera-pagina">
             <h1 class="cabecera-titulo">Perfil de usuario</h1>
             <p class="cabecera-fecha" id="fecha-jornada">Jornada de hoy • 23 de julio</p>
         </header>
-
-        <h2 class="section-divider-title">Iniciar sesión</h2>
-        <section class="form-card" id="caja-login">
-            <form id="form-login" novalidate>
-                <div class="campo-grupo">
-                    <input type="text" id="login-nombre" class="campo-input" placeholder="Nombre de usuario..." aria-label="Nombre de usuario" required>
-                    <p class="campo-error"></p>
-                </div>
-                <div class="campo-grupo">
-                    <input type="email" id="login-email" class="campo-input" placeholder="Correo electrónico..." aria-label="Correo electrónico" required>
-                    <p class="campo-error"></p>
-                </div>
-                <p class="campo-error" id="error-login-general"></p>
-                <button type="submit" class="boton-principal">Entrar</button>
-            </form>
-        </section>
 
         <section class="form-card">
             <form id="form-perfil" novalidate>
@@ -68,8 +36,3 @@
 
         <h2 class="section-divider-title">Usuarios registrados</h2>
         <section id="lista-usuarios" class="form-card"></section>
-    </main>
-    <script type="module" src="../js/main.js"></script>
-</body>
-
-</html>

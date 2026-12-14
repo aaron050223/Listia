@@ -1,20 +1,3 @@
-<!DOCTYPE html>
-<html lang="es">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Caja - Gestión</title>
-    <link rel="stylesheet" href="../css/main.css">
-</head>
-
-<body>
-
-    <aside class="header-principal">
-        
-    </aside>
-
-    <main class="contenedor-principal">
         <header class="cabecera-pagina">
             <h1 class="cabecera-titulo">Caja</h1>
             <p class="cabecera-fecha" id="fecha-jornada">Jornada de hoy • 23 de julio</p>
@@ -23,7 +6,7 @@
         <section class="form-card">
             <h2 id="fecha-caja-hoy">23/07/2026</h2>
             <form id="form-caja">
-                <input type="number id="input-tarjeta" class="campo-input" placeholder="Pago en tarjeta..."
+                <input type="number" id="input-tarjeta" class="campo-input" placeholder="Pago en tarjeta..."
                     required>
                 <input type="number" id="input-efectivo" class="campo-input"
                     placeholder="Pago en efectivo..." required>
@@ -34,7 +17,3 @@
         </section>
         <h3 class="section-divider-title">Días anteriores</h3>
         <section id="caja-historial"></section>
-    </main>
-    <script type="module" src="../js/main.js"></script>
-</body>
-</html>

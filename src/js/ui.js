@@ -1,5 +1,28 @@
-import { obtenerTodos, obtenerPorId, crear, actualizar, borrar } from './almacen.js';
-import { validarNombre, validarCorreo, validarContrasena, validarConfirmarContrasena, validarFecha, validarTerminos, validarTelefono, validarMotivo, validarMensaje } from './validacion.js';
+import { obtenerTodos, obtenerPorId, crear, actualizar, borrar } from './almacen.js'
+import {
+    validarNombre,
+    validarCorreo,
+    validarContrasena,
+    validarConfirmarContrasena,
+    validarFecha,
+    validarTerminos,
+    validarTelefono,
+    validarMotivo,
+    validarMensaje,
+    listenerConfirmarContrasena,
+    listenerContrasena,
+    listenerCorreo,
+    listenerFecha,
+    listenerLoginCorreo,
+    listenerLoginNombre,
+    listenerMensaje,
+    listenerMotivo,
+    listenerNombre,
+    listenerTelefono,
+    listenerTerminos
+} from './validacion.js'
+
+const RUTA_LOGO = new URL('../../assets/logo.svg', import.meta.url).href
 
 const mostrarEstadoMensaje = (contenedor, texto, esError = false) => {
     let parrafo = contenedor.querySelector('.estado-servidor')
@@ -17,10 +40,20 @@ const limpiarEstadoMensaje = (contenedor) => {
     if (parrafo) parrafo.remove()
 }
 
-export const mostrarMenuLateral = (seccionesMenu, seccionSeleccionada) => {
+const normalizarRutaMenu = (ruta) => {
+    const valor = String(ruta ?? '').replace(/^#/, '')
+    if (valor === '' || valor === '/') return '/'
+    return `/${valor.replace(/^\/+/, '')}`
+}
+
+export const mostrarMenuLateral = (seccionesMenu, alCerrarSesion) => {
     const contenedor = document.querySelector('.header-principal')
+    if (!contenedor) return
+
+    contenedor.replaceChildren()
+
     const logo = document.createElement('img')
-    logo.src = '../../../assets/logo.svg'
+    logo.src = RUTA_LOGO
     logo.alt = 'Logo'
     logo.classList.add('header-logo')
     contenedor.appendChild(logo)
@@ -34,13 +67,62 @@ export const mostrarMenuLateral = (seccionesMenu, seccionSeleccionada) => {
         seccionPulsar.href = seccion.ruta
         seccionPulsar.textContent = seccion.seccionNombre
         seccionPulsar.classList.add('menu-link')
-        if (seccion.ruta === seccionSeleccionada) {
-            seccionPulsar.classList.add('activo')
-        }
+        seccionPulsar.dataset.ruta = normalizarRutaMenu(seccion.ruta)
         listaSecciones.appendChild(seccionPulsar)
     })
 
-    actualizarCabeceraSesion()
+    actualizarCabeceraSesion(alCerrarSesion)
+}
+
+export const marcarSeccionActiva = (rutaActual) => {
+    const enlaces = document.querySelectorAll('.menu-link')
+    enlaces.forEach((enlace) => {
+        const activa = enlace.dataset.ruta === rutaActual
+        enlace.classList.toggle('activo', activa)
+    })
+}
+
+export const actualizarCabeceraSesion = (alCerrarSesion) => {
+    const contenedorHeader = document.querySelector('.header-principal')
+    if (!contenedorHeader) return
+
+    let cajaSesion = contenedorHeader.querySelector('#estado-sesion')
+    if (!cajaSesion) {
+        cajaSesion = document.createElement('div')
+        cajaSesion.id = 'estado-sesion'
+        cajaSesion.classList.add('sesion-info')
+        contenedorHeader.appendChild(cajaSesion)
+    }
+
+    cajaSesion.replaceChildren()
+    const usuarioGuardado = sessionStorage.getItem('usuarioActivo')
+
+    if (usuarioGuardado) {
+        const usuario = JSON.parse(usuarioGuardado)
+
+        const textoUsuario = document.createElement('p')
+        textoUsuario.textContent = `Hola, ${usuario.nombre}`
+
+        const botonSalir = document.createElement('button')
+        botonSalir.type = 'button'
+        botonSalir.textContent = 'Cerrar sesión'
+        botonSalir.classList.add('btn-borrar')
+
+        botonSalir.addEventListener('click', () => {
+            sessionStorage.removeItem('usuarioActivo')
+            actualizarCabeceraSesion(alCerrarSesion)
+            if (typeof alCerrarSesion === 'function') {
+                alCerrarSesion()
+            }
+        })
+
+        cajaSesion.appendChild(textoUsuario)
+        cajaSesion.appendChild(botonSalir)
+    } else {
+        const textoInvitado = document.createElement('p')
+        textoInvitado.textContent = 'Sin sesión iniciada'
+        cajaSesion.appendChild(textoInvitado)
+    }
 }
 
 const construirLi = (nombre, segundoParametro, contenedor, stockMinimo) => {
@@ -68,8 +150,10 @@ const construirLi = (nombre, segundoParametro, contenedor, stockMinimo) => {
     }
 }
 
-export const pintarProductosPorCategoria = (categorias, productos) => {
-    const contenedor = document.querySelector('#listado-stock')
+export const pintarProductosPorCategoria = (categorias, productos, raiz = document) => {
+    const contenedor = raiz.querySelector('#listado-stock')
+    if (!contenedor) return
+
     contenedor.replaceChildren()
 
     if (productos.length === 0) {
@@ -110,11 +194,13 @@ export const pintarProductosPorCategoria = (categorias, productos) => {
     })
 }
 
-export const listenerFiltrosStock = (categorias) => {
-    const buscador = document.querySelector('#buscador-stock')
-    const selectCategoria = document.querySelector('#filtro-categoria')
-    const selectOrden = document.querySelector('#orden-stock')
-    const contenedor = document.querySelector('#listado-stock')
+export const listenerFiltrosStock = (categorias, raiz = document) => {
+    const buscador = raiz.querySelector('#buscador-stock')
+    const selectCategoria = raiz.querySelector('#filtro-categoria')
+    const selectOrden = raiz.querySelector('#orden-stock')
+    const contenedor = raiz.querySelector('#listado-stock')
+
+    if (!buscador || !selectCategoria || !selectOrden || !contenedor) return
 
     categorias.forEach((categoria) => {
         const opcion = document.createElement('option')
@@ -144,7 +230,7 @@ export const listenerFiltrosStock = (categorias) => {
         try {
             mostrarEstadoMensaje(contenedor, 'Buscando productos...')
             const productosFiltrados = await obtenerTodos('productos', parametros)
-            pintarProductosPorCategoria(categorias, productosFiltrados)
+            pintarProductosPorCategoria(categorias, productosFiltrados, raiz)
         } catch (error) {
             console.error(error)
             contenedor.replaceChildren()
@@ -232,8 +318,10 @@ export const mostrarInfoPedido = async (pedidoId) => {
     }
 }
 
-export const mostrarPedidos = async () => {
-    const contenedor = document.querySelector('#pedidos-hoy')
+export const mostrarPedidos = async (raiz = document) => {
+    const contenedor = raiz.querySelector('#pedidos-hoy')
+    if (!contenedor) return
+
     contenedor.replaceChildren()
     mostrarEstadoMensaje(contenedor, 'Cargando pedidos...')
 
@@ -278,8 +366,10 @@ export const mostrarPedidos = async () => {
     }
 }
 
-export const mostrarAlertaStock = async () => {
-    const seccion = document.querySelector('#accesos-rapidos')
+export const mostrarAlertaStock = async (raiz = document) => {
+    const seccion = raiz.querySelector('#accesos-rapidos')
+    if (!seccion) return
+
     seccion.replaceChildren()
     mostrarEstadoMensaje(seccion, 'Cargando alertas...')
 
@@ -320,8 +410,11 @@ export const mostrarAlertaStock = async () => {
     }
 }
 
-export const mostrarPedirPronto = (productos) => {
-    const lista = document.querySelector('#pedir-pronto .lista-productos')
+export const mostrarPedirPronto = (productos, raiz = document) => {
+    const lista = raiz.querySelector('#pedir-pronto .lista-productos')
+    if (!lista) return
+
+    lista.replaceChildren()
     productos.forEach((producto) => {
         if (producto.stock <= producto.stockMinimo) {
             construirLi(producto.nombre, producto.stock, lista)
@@ -329,8 +422,8 @@ export const mostrarPedirPronto = (productos) => {
     })
 }
 
-export const mostrarFechasPedidos = async () => {
-    const contenedor = document.querySelector('.contenedor-principal')
+export const mostrarFechasPedidos = async (raiz = document) => {
+    const contenedor = raiz.querySelector('.contenedor-principal') ?? raiz
     mostrarEstadoMensaje(contenedor, 'Cargando historial de pedidos...')
 
     try {
@@ -376,8 +469,10 @@ export const mostrarFechasPedidos = async () => {
     }
 }
 
-export const mostrarCajaDiasAnteriores = async () => {
-    const contenedor = document.querySelector('#caja-historial')
+export const mostrarCajaDiasAnteriores = async (raiz = document) => {
+    const contenedor = raiz.querySelector('#caja-historial')
+    if (!contenedor) return
+
     contenedor.replaceChildren()
     mostrarEstadoMensaje(contenedor, 'Cargando historial de caja...')
 
@@ -426,8 +521,10 @@ export const mostrarCajaDiasAnteriores = async () => {
     }
 }
 
-export const listenerPedido = () => {
-    const pedidos = document.querySelector('#pedidos-hoy')
+export const listenerPedido = (raiz = document) => {
+    const pedidos = raiz.querySelector('#pedidos-hoy')
+    if (!pedidos) return
+
     pedidos.addEventListener('click', async (e) => {
         const pedidoTitulo = e.target.closest('.order-card')
 
@@ -438,12 +535,12 @@ export const listenerPedido = () => {
     })
 }
 
-export const mostrarAyuda = async () => {
-    const parrafoAyuda = document.querySelector('#texto-ayuda')
+export const mostrarAyuda = async (raiz = document) => {
+    const parrafoAyuda = raiz.querySelector('#texto-ayuda')
     if (!parrafoAyuda) return
 
     try {
-        const respuesta = await fetch('../ayuda.txt')
+        const respuesta = await fetch(new URL('../ayuda.txt', import.meta.url))
 
         if (!respuesta.ok) {
             throw new Error(`Error ${respuesta.status} al cargar el fichero de ayuda`)
@@ -458,8 +555,10 @@ export const mostrarAyuda = async () => {
     }
 }
 
-export const mostrarUsuarios = async () => {
-    const contenedor = document.querySelector('#lista-usuarios')
+export const mostrarUsuarios = async (raiz = document) => {
+    const contenedor = raiz.querySelector('#lista-usuarios')
+    if (!contenedor) return
+
     contenedor.replaceChildren()
     mostrarEstadoMensaje(contenedor, 'Cargando usuarios...')
 
@@ -467,51 +566,42 @@ export const mostrarUsuarios = async () => {
         const usuarios = await obtenerTodos('usuarios')
         contenedor.replaceChildren()
 
-        const haySesion = sessionStorage.getItem('usuarioActivo') !== null
-
-        if (!haySesion) {
-            const aviso = document.createElement('p')
-            aviso.textContent = 'Inicia sesión para crear, editar o borrar usuarios.'
-            contenedor.appendChild(aviso)
-        }
-
         if (usuarios.length === 0) {
             const vacio = document.createElement('p')
             vacio.textContent = 'No hay usuarios registrados todavía.'
             contenedor.appendChild(vacio)
-        } else {
-            usuarios.forEach((usuario) => {
-                const fila = document.createElement('article')
-                fila.classList.add('history-row')
-
-                const info = document.createElement('span')
-                info.textContent = `${usuario.nombre} (${usuario.email}) • Nac: ${usuario.fechaNacimiento}`
-                fila.appendChild(info)
-
-                if (haySesion) {
-                    const botones = document.createElement('div')
-                    botones.classList.add('usuario-acciones')
-
-                    const botonEditar = document.createElement('button')
-                    botonEditar.type = 'button'
-                    botonEditar.textContent = 'Editar'
-                    botonEditar.dataset.id = usuario.id
-                    botonEditar.classList.add('btn-editar')
-
-                    const botonBorrar = document.createElement('button')
-                    botonBorrar.type = 'button'
-                    botonBorrar.textContent = 'Borrar'
-                    botonBorrar.dataset.id = usuario.id
-                    botonBorrar.classList.add('btn-borrar')
-
-                    botones.appendChild(botonEditar)
-                    botones.appendChild(botonBorrar)
-                    fila.appendChild(botones)
-                }
-
-                contenedor.appendChild(fila)
-            })
+            return
         }
+
+        usuarios.forEach((usuario) => {
+            const fila = document.createElement('article')
+            fila.classList.add('history-row')
+
+            const info = document.createElement('span')
+            info.textContent = `${usuario.nombre} (${usuario.email}) • Nac: ${usuario.fechaNacimiento}`
+            fila.appendChild(info)
+
+            const botones = document.createElement('div')
+            botones.classList.add('usuario-acciones')
+
+            const botonEditar = document.createElement('button')
+            botonEditar.type = 'button'
+            botonEditar.textContent = 'Editar'
+            botonEditar.dataset.id = usuario.id
+            botonEditar.classList.add('btn-editar')
+
+            const botonBorrar = document.createElement('button')
+            botonBorrar.type = 'button'
+            botonBorrar.textContent = 'Borrar'
+            botonBorrar.dataset.id = usuario.id
+            botonBorrar.classList.add('btn-borrar')
+
+            botones.appendChild(botonEditar)
+            botones.appendChild(botonBorrar)
+            fila.appendChild(botones)
+
+            contenedor.appendChild(fila)
+        })
     } catch (error) {
         console.error(error)
         contenedor.replaceChildren()
@@ -519,17 +609,19 @@ export const mostrarUsuarios = async () => {
     }
 }
 
-export const listenerPerfil = () => {
-    const form = document.querySelector('#form-perfil')
-    const listaUsuarios = document.querySelector('#lista-usuarios')
+export const listenerPerfil = (raiz = document) => {
+    const form = raiz.querySelector('#form-perfil')
+    const listaUsuarios = raiz.querySelector('#lista-usuarios')
+    if (!form || !listaUsuarios) return
+
     const botonSubmit = form.querySelector('button[type="submit"]')
 
-    const inputNombre = document.querySelector('#input-nombre')
-    const inputEmail = document.querySelector('#input-email')
-    const inputPassword = document.querySelector('#input-password')
-    const inputPasswordRepetida = document.querySelector('#input-password-repeat')
-    const inputFecha = document.querySelector('#input-fecha')
-    const inputTerminos = document.querySelector('#input-terminos')
+    const inputNombre = raiz.querySelector('#input-nombre')
+    const inputEmail = raiz.querySelector('#input-email')
+    const inputPassword = raiz.querySelector('#input-password')
+    const inputPasswordRepetida = raiz.querySelector('#input-password-repeat')
+    const inputFecha = raiz.querySelector('#input-fecha')
+    const inputTerminos = raiz.querySelector('#input-terminos')
 
     let idEditando = null
 
@@ -595,7 +687,7 @@ export const listenerPerfil = () => {
 
                 limpiarEstadoMensaje(form)
                 form.reset()
-                await mostrarUsuarios()
+                await mostrarUsuarios(raiz)
             } catch (error) {
                 console.error(error)
                 mostrarEstadoMensaje(form, 'Error al guardar el usuario en el servidor. Inténtalo de nuevo.', true)
@@ -638,7 +730,7 @@ export const listenerPerfil = () => {
                 try {
                     mostrarEstadoMensaje(listaUsuarios, 'Borrando usuario...')
                     await borrar('usuarios', id)
-                    await mostrarUsuarios()
+                    await mostrarUsuarios(raiz)
                 } catch (error) {
                     console.error(error)
                     mostrarEstadoMensaje(listaUsuarios, 'Error al borrar el usuario en el servidor.', true)
@@ -648,8 +740,10 @@ export const listenerPerfil = () => {
     })
 }
 
-export const mostrarMensajes = async () => {
-    const contenedor = document.querySelector('#lista-mensajes')
+export const mostrarMensajes = async (raiz = document) => {
+    const contenedor = raiz.querySelector('#lista-mensajes')
+    if (!contenedor) return
+
     contenedor.replaceChildren()
     mostrarEstadoMensaje(contenedor, 'Cargando mensajes...')
 
@@ -661,27 +755,28 @@ export const mostrarMensajes = async () => {
             const vacio = document.createElement('p')
             vacio.textContent = 'No hay mensajes enviados todavía.'
             contenedor.appendChild(vacio)
-        } else {
-            mensajes.forEach((mensaje) => {
-                const fila = document.createElement('article')
-                fila.classList.add('history-row')
-
-                const info = document.createElement('span')
-                const textoTelefono = mensaje.telefono ? ` • Tel: ${mensaje.telefono}` : ''
-                const textoLlamar = mensaje.llamar ? ' (Prefiere llamada)' : ''
-                info.textContent = `${mensaje.nombre} (${mensaje.email}${textoTelefono}${textoLlamar}) — [${mensaje.motivo}]: ${mensaje.mensaje}`
-
-                const botonBorrar = document.createElement('button')
-                botonBorrar.type = 'button'
-                botonBorrar.textContent = 'Borrar'
-                botonBorrar.dataset.id = mensaje.id
-                botonBorrar.classList.add('btn-borrar')
-
-                fila.appendChild(info)
-                fila.appendChild(botonBorrar)
-                contenedor.appendChild(fila)
-            })
+            return
         }
+
+        mensajes.forEach((mensaje) => {
+            const fila = document.createElement('article')
+            fila.classList.add('history-row')
+
+            const info = document.createElement('span')
+            const textoTelefono = mensaje.telefono ? ` • Tel: ${mensaje.telefono}` : ''
+            const textoLlamar = mensaje.llamar ? ' (Prefiere llamada)' : ''
+            info.textContent = `${mensaje.nombre} (${mensaje.email}${textoTelefono}${textoLlamar}) — [${mensaje.motivo}]: ${mensaje.mensaje}`
+
+            const botonBorrar = document.createElement('button')
+            botonBorrar.type = 'button'
+            botonBorrar.textContent = 'Borrar'
+            botonBorrar.dataset.id = mensaje.id
+            botonBorrar.classList.add('btn-borrar')
+
+            fila.appendChild(info)
+            fila.appendChild(botonBorrar)
+            contenedor.appendChild(fila)
+        })
     } catch (error) {
         console.error(error)
         contenedor.replaceChildren()
@@ -689,18 +784,20 @@ export const mostrarMensajes = async () => {
     }
 }
 
-export const listenerContacto = () => {
-    const form = document.querySelector('#form-contacto')
-    const listaMensajes = document.querySelector('#lista-mensajes')
-    const contador = document.querySelector('#contador-caracteres')
+export const listenerContacto = (raiz = document, { mostrarLista = true } = {}) => {
+    const form = raiz.querySelector('#form-contacto')
+    const listaMensajes = raiz.querySelector('#lista-mensajes')
+    if (!form) return
+
+    const contador = raiz.querySelector('#contador-caracteres')
     const botonSubmit = form.querySelector('button[type="submit"]')
 
-    const inputNombre = document.querySelector('#input-nombre')
-    const inputEmail = document.querySelector('#input-email')
-    const inputTelefono = document.querySelector('#input-telefono')
-    const inputLlamar = document.querySelector('#input-llamar')
-    const inputMotivo = document.querySelector('#input-motivo')
-    const inputMensaje = document.querySelector('#input-mensaje')
+    const inputNombre = raiz.querySelector('#input-nombre')
+    const inputEmail = raiz.querySelector('#input-email')
+    const inputTelefono = raiz.querySelector('#input-telefono')
+    const inputLlamar = raiz.querySelector('#input-llamar')
+    const inputMotivo = raiz.querySelector('#input-motivo')
+    const inputMensaje = raiz.querySelector('#input-mensaje')
 
     form.addEventListener('submit', async (e) => {
         e.preventDefault()
@@ -754,8 +851,12 @@ export const listenerContacto = () => {
 
                 limpiarEstadoMensaje(form)
                 form.reset()
-                contador.textContent = `0 / ${inputMensaje.maxLength} caracteres`
-                await mostrarMensajes()
+                if (contador) {
+                    contador.textContent = `0 / ${inputMensaje.maxLength} caracteres`
+                }
+                if (mostrarLista) {
+                    await mostrarMensajes(raiz)
+                }
             } catch (error) {
                 console.error(error)
                 mostrarEstadoMensaje(form, 'Error al enviar el mensaje. Tus datos se mantienen en el formulario.', true)
@@ -767,6 +868,8 @@ export const listenerContacto = () => {
         }
     })
 
+    if (!mostrarLista || !listaMensajes) return
+
     listaMensajes.addEventListener('click', async (e) => {
         if (e.target.classList.contains('btn-borrar')) {
             const id = e.target.dataset.id
@@ -775,7 +878,7 @@ export const listenerContacto = () => {
                 try {
                     mostrarEstadoMensaje(listaMensajes, 'Borrando mensaje...')
                     await borrar('mensajes', id)
-                    await mostrarMensajes()
+                    await mostrarMensajes(raiz)
                 } catch (error) {
                     console.error(error)
                     mostrarEstadoMensaje(listaMensajes, 'Error al borrar el mensaje en el servidor.', true)
@@ -785,56 +888,13 @@ export const listenerContacto = () => {
     })
 }
 
-export const actualizarCabeceraSesion = () => {
-    const contenedorHeader = document.querySelector('.header-principal')
-    if (!contenedorHeader) return
-
-    let cajaSesion = contenedorHeader.querySelector('#estado-sesion')
-    if (!cajaSesion) {
-        cajaSesion = document.createElement('div')
-        cajaSesion.id = 'estado-sesion'
-        cajaSesion.classList.add('sesion-info')
-        contenedorHeader.appendChild(cajaSesion)
-    }
-
-    cajaSesion.replaceChildren()
-    const usuarioGuardado = sessionStorage.getItem('usuarioActivo')
-
-    if (usuarioGuardado) {
-        const usuario = JSON.parse(usuarioGuardado)
-
-        const textoUsuario = document.createElement('p')
-        textoUsuario.textContent = `Hola, ${usuario.nombre}`
-
-        const botonSalir = document.createElement('button')
-        botonSalir.type = 'button'
-        botonSalir.textContent = 'Cerrar sesión'
-        botonSalir.classList.add('btn-borrar')
-
-        botonSalir.addEventListener('click', async () => {
-            sessionStorage.removeItem('usuarioActivo')
-            actualizarCabeceraSesion()
-            if (document.querySelector('#lista-usuarios')) {
-                await mostrarUsuarios()
-            }
-        })
-
-        cajaSesion.appendChild(textoUsuario)
-        cajaSesion.appendChild(botonSalir)
-    } else {
-        const textoInvitado = document.createElement('p')
-        textoInvitado.textContent = 'Sin sesión iniciada'
-        cajaSesion.appendChild(textoInvitado)
-    }
-}
-
-export const listenerLogin = () => {
-    const formLogin = document.querySelector('#form-login')
+export const listenerLogin = (raiz = document, alEntrar) => {
+    const formLogin = raiz.querySelector('#form-login')
     if (!formLogin) return
 
-    const inputNombre = document.querySelector('#login-nombre')
-    const inputEmail = document.querySelector('#login-email')
-    const errorGeneral = document.querySelector('#error-login-general')
+    const inputNombre = raiz.querySelector('#login-nombre')
+    const inputEmail = raiz.querySelector('#login-email')
+    const errorGeneral = raiz.querySelector('#error-login-general')
     const botonSubmit = formLogin.querySelector('button[type="submit"]')
 
     formLogin.addEventListener('submit', async (e) => {
@@ -887,8 +947,10 @@ export const listenerLogin = () => {
 
             sessionStorage.setItem('usuarioActivo', JSON.stringify(usuariosEncontrados[0]))
             formLogin.reset()
-            actualizarCabeceraSesion()
-            await mostrarUsuarios()
+
+            if (typeof alEntrar === 'function') {
+                alEntrar()
+            }
         } catch (error) {
             console.error(error)
             mostrarEstadoMensaje(formLogin, 'Error al conectar con el servidor para iniciar sesión.', true)
@@ -896,4 +958,71 @@ export const listenerLogin = () => {
             botonSubmit.disabled = false
         }
     })
+}
+
+export const montarMenu = async (raiz) => {
+    await mostrarPedidos(raiz)
+    await mostrarAlertaStock(raiz)
+    listenerPedido(raiz)
+}
+
+export const desmontarMenu = () => {
+    document.querySelector('#pedido-bimbo-popup')?.remove()
+}
+
+export const montarLogin = (raiz, alEntrar) => {
+    listenerLoginNombre(raiz)
+    listenerLoginCorreo(raiz)
+    listenerLogin(raiz, alEntrar)
+}
+
+export const montarStock = async (raiz) => {
+    const categorias = await obtenerTodos('categorias')
+    const productos = await obtenerTodos('productos')
+    pintarProductosPorCategoria(categorias, productos, raiz)
+    listenerFiltrosStock(categorias, raiz)
+}
+
+export const montarPedidos = async (raiz) => {
+    const productos = await obtenerTodos('productos')
+    mostrarPedirPronto(productos, raiz)
+    await mostrarFechasPedidos(raiz)
+}
+
+export const montarCaja = async (raiz) => {
+    await mostrarCajaDiasAnteriores(raiz)
+}
+
+export const montarPerfil = async (raiz) => {
+    listenerNombre(raiz)
+    listenerCorreo(raiz)
+    listenerContrasena(raiz)
+    listenerConfirmarContrasena(raiz)
+    listenerFecha(raiz)
+    listenerTerminos(raiz)
+    await mostrarUsuarios(raiz)
+    listenerPerfil(raiz)
+}
+
+export const montarContacto = async (raiz) => {
+    const haySesion = sessionStorage.getItem('usuarioActivo') !== null
+    const bloqueMensajes = raiz.querySelector('#bloque-mensajes')
+
+    await mostrarAyuda(raiz)
+    listenerNombre(raiz)
+    listenerCorreo(raiz)
+    listenerTelefono(raiz)
+    listenerMotivo(raiz)
+    listenerMensaje(raiz)
+
+    if (bloqueMensajes) {
+        bloqueMensajes.hidden = !haySesion
+    }
+
+    if (haySesion) {
+        await mostrarMensajes(raiz)
+        listenerContacto(raiz, { mostrarLista: true })
+    } else {
+        listenerContacto(raiz, { mostrarLista: false })
+    }
 }

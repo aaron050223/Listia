@@ -1,63 +1,106 @@
-import { obtenerTodos } from './almacen.js';
-import { pintarProductosPorCategoria, mostrarPedidos, mostrarAlertaStock, listenerPedido, mostrarPedirPronto, mostrarFechasPedidos, mostrarCajaDiasAnteriores, mostrarUsuarios, listenerPerfil, mostrarMensajes, listenerContacto, mostrarMenuLateral, mostrarAyuda, listenerFiltrosStock, listenerLogin } from './ui.js';
-import { listenerNombre, listenerCorreo, listenerContrasena, listenerConfirmarContrasena, listenerFecha, listenerTerminos, listenerTelefono, listenerMotivo, listenerMensaje, listenerLoginNombre, listenerLoginCorreo } from './validacion.js';
+import { obtenerTodos } from './almacen.js'
+import { Enrutador } from './enrutador.js'
+import {
+    actualizarCabeceraSesion,
+    marcarSeccionActiva,
+    montarCaja,
+    montarContacto,
+    montarLogin,
+    montarMenu,
+    montarPedidos,
+    montarPerfil,
+    montarStock,
+    mostrarMenuLateral
+} from './ui.js'
+
+const cerrarSesion = (router) => {
+    sessionStorage.removeItem('usuarioActivo')
+    actualizarCabeceraSesion(() => cerrarSesion(router))
+    router.navegar('/login', { reemplazar: true })
+}
+
+const leerDestino = (consulta) => {
+    const destino = consulta.get('destino')
+
+    if (typeof destino !== 'string' || !destino.startsWith('/') || destino === '/login') {
+        return '/'
+    }
+
+    return destino
+}
 
 document.addEventListener('DOMContentLoaded', async () => {
-    const ruta = window.location.pathname
-    const rutaSplit = ruta.split('/')
+    const router = new Enrutador({
+        contenedor: document.querySelector('#app'),
+        estaAutenticado: () => sessionStorage.getItem('usuarioActivo') !== null
+    })
+
+    const salir = () => cerrarSesion(router)
+
+    router
+        .registrar('/', {
+            plantilla: 'menu',
+            protegida: true,
+            titulo: 'Menú',
+            montar: (contenedor) => montarMenu(contenedor),
+            desmontar: () => {
+                document.querySelector('#pedido-bimbo-popup')?.remove()
+            }
+        })
+        .registrar('/login', {
+            plantilla: 'login',
+            soloInvitados: true,
+            titulo: 'Iniciar sesión',
+            montar: (contenedor, { consulta }) => montarLogin(contenedor, () => {
+                router.navegar(leerDestino(consulta), { reemplazar: true })
+            })
+        })
+        .registrar('/stock', {
+            plantilla: 'stock',
+            protegida: true,
+            titulo: 'Stock',
+            montar: (contenedor) => montarStock(contenedor)
+        })
+        .registrar('/pedidos', {
+            plantilla: 'pedidos',
+            protegida: true,
+            titulo: 'Pedidos',
+            montar: (contenedor) => montarPedidos(contenedor)
+        })
+        .registrar('/caja', {
+            plantilla: 'caja',
+            protegida: true,
+            titulo: 'Caja',
+            montar: (contenedor) => montarCaja(contenedor)
+        })
+        .registrar('/perfil', {
+            plantilla: 'perfil',
+            protegida: true,
+            titulo: 'Perfil de usuario',
+            montar: (contenedor) => montarPerfil(contenedor)
+        })
+        .registrar('/contacto', {
+            plantilla: 'contacto',
+            titulo: 'Contacto',
+            montar: (contenedor) => montarContacto(contenedor)
+        })
+        .registrar('*', {
+            plantilla: 'no-encontrada',
+            titulo: 'Página no encontrada'
+        })
 
     try {
         const seccionesMenu = await obtenerTodos('seccionesMenu')
-        mostrarMenuLateral(seccionesMenu, rutaSplit[3])
-
-        if (ruta.includes('index.html') || ruta.endsWith('/')) {
-            await mostrarPedidos()
-            await mostrarAlertaStock()
-            listenerPedido()
-        }
-
-        if (ruta.includes('stock.html')) {
-            const categorias = await obtenerTodos('categorias')
-            const productos = await obtenerTodos('productos')
-            pintarProductosPorCategoria(categorias, productos)
-            listenerFiltrosStock(categorias)
-        }
-
-        if (ruta.includes('pedidos.html')) {
-            const productos = await obtenerTodos('productos')
-            mostrarPedirPronto(productos)
-            await mostrarFechasPedidos()
-        }
-
-        if (ruta.includes('caja.html')) {
-            await mostrarCajaDiasAnteriores()
-        }
-
-        if (ruta.includes('perfil.html')) {
-            listenerLoginNombre()
-            listenerLoginCorreo()
-            listenerLogin()
-            listenerNombre()
-            listenerCorreo()
-            listenerContrasena()
-            listenerConfirmarContrasena()
-            listenerFecha()
-            listenerTerminos()
-            await mostrarUsuarios()
-            listenerPerfil()
-        }
-
-        if (ruta.includes('contacto.html')) {
-            await mostrarAyuda()
-            listenerNombre()
-            listenerCorreo()
-            listenerTelefono()
-            listenerMotivo()
-            listenerMensaje()
-            await mostrarMensajes()
-            listenerContacto()
-        }
+        mostrarMenuLateral(seccionesMenu, salir)
     } catch (error) {
         console.error(error)
+        mostrarMenuLateral([], salir)
     }
+
+    router.addEventListener('rutacambiada', (evento) => {
+        marcarSeccionActiva(evento.detail.ruta)
+        actualizarCabeceraSesion(salir)
+    })
+
+    router.iniciar()
 })
