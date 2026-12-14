@@ -9,6 +9,15 @@ Código:
 
 - Ver el **HTML**: [Click](src/html)
 - Ver el **JS**: [Click](src/js)
+- Ver las **vistas SPA**: [Click](src/vistas)
+
+## Backlog
+
+- [x] Hito 1: datos en JS, render dinámico y menú multipágina.
+- [x] Hito 2: formularios con validación, accesibilidad y guardado en `localStorage`.
+- [x] Hito 3: API REST con `json-server`, búsqueda/filtros, login simulado y lectura de fichero de texto.
+- [x] Hito 4: SPA con enrutador por hash, vistas completas, sesión protegida y trabajo con agente.
+- [ ] Hito 5: pulido final y depuración.
 
 ## npm
 
@@ -90,3 +99,31 @@ Requisitos: Node.js y npm instalados.
   * **URL y cuerpo:** `GET ../ayuda.txt`, sin cuerpo ni cabecera JSON.
 
   * **Respuesta:** Llega como texto plano, por lo que en lugar de `respuesta.json()` se lee directamente como cadena de texto usando `respuesta.text()`.
+
+# Hito 4
+
+La aplicación pasa de varias páginas HTML a una SPA servida desde un único `src/html/index.html`. Un enrutador propio (`src/js/enrutador.js`) lee la ruta del hash (`#/stock`, `#/pedidos/3`, etc.), carga el fragmento HTML de la vista desde `src/vistas/`, lo monta en `#app` y ejecuta su función de inicialización. La URL acompaña a la vista, así que al recargar o pegar una dirección se mantiene la misma pantalla.
+
+Las vistas que necesitan sesión se protegen en el enrutador: si no hay `usuarioActivo` en `sessionStorage`, redirige a `#/login?destino=...` y al entrar vuelve a la ruta pedida. El cierre de sesión limpia la sesión y lleva siempre a `#/login`. El detalle de pedido se mantiene como popup (`#pedido-bimbo-popup`), pero queda sincronizado con la ruta `#/pedidos/:id`; al cerrarlo la URL vuelve a `#/pedidos`. El cierre de caja se guarda de verdad en la API (`POST /historialCaja`) y el historial se muestra en orden descendente.
+
+## Mapa de rutas
+
+| Ruta | Vista | Acceso |
+|---|---|---|
+| `#/` | Menú principal | Requiere sesión |
+| `#/login` | Inicio de sesión | Solo invitados (si ya hay sesión redirige) |
+| `#/stock` | Stock con búsqueda, filtro y ordenación | Requiere sesión |
+| `#/pedidos` | Pedidos e historial por fecha | Requiere sesión |
+| `#/pedidos/:id` | Detalle de pedido (popup sobre pedidos) | Requiere sesión |
+| `#/caja` | Caja y registro de cierre diario | Requiere sesión |
+| `#/perfil` | Registro/edición y listado de usuarios | Requiere sesión |
+| `#/contacto` | Formulario de contacto (mensajes solo con sesión) | Pública |
+| `*` | Página no encontrada | Pública |
+
+## ESLint
+
+El proyecto incluye ESLint para revisar el código de `src/`.
+
+```bash
+npm run lint
+```

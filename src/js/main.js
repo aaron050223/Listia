@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             plantilla: 'menu',
             protegida: true,
             titulo: 'Menú',
-            montar: (contenedor) => montarMenu(contenedor),
+            montar: (contenedor, { navegar }) => montarMenu(contenedor, navegar),
             desmontar: () => {
                 document.querySelector('#pedido-bimbo-popup')?.remove()
             }
@@ -65,7 +65,19 @@ document.addEventListener('DOMContentLoaded', async () => {
             plantilla: 'pedidos',
             protegida: true,
             titulo: 'Pedidos',
-            montar: (contenedor) => montarPedidos(contenedor)
+            montar: (contenedor, contexto) => montarPedidos(contenedor, contexto),
+            desmontar: () => {
+                document.querySelector('#pedido-bimbo-popup')?.remove()
+            }
+        })
+        .registrar('/pedidos/:id', {
+            plantilla: 'pedidos',
+            protegida: true,
+            titulo: 'Detalle de pedido',
+            montar: (contenedor, contexto) => montarPedidos(contenedor, contexto),
+            desmontar: () => {
+                document.querySelector('#pedido-bimbo-popup')?.remove()
+            }
         })
         .registrar('/caja', {
             plantilla: 'caja',

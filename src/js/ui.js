@@ -2,8 +2,6 @@ import { obtenerTodos, obtenerPorId, crear, actualizar, borrar } from './almacen
 import {
     validarNombre,
     validarCorreo,
-    validarContrasena,
-    validarConfirmarContrasena,
     validarFecha,
     validarTerminos,
     validarTelefono,
@@ -243,10 +241,12 @@ export const listenerFiltrosStock = (categorias, raiz = document) => {
     selectOrden.addEventListener('change', aplicarFiltros)
 }
 
-export const mostrarInfoPedido = async (pedidoId) => {
+export const mostrarInfoPedido = async (pedidoId, { alCerrar } = {}) => {
     try {
         const pedidoSeleccionado = await obtenerPorId('pedidos', pedidoId)
         if (!pedidoSeleccionado) return
+
+        document.querySelector('#pedido-bimbo-popup')?.remove()
 
         const contenedor = document.createElement('section')
         contenedor.classList.add('popup-overlay')
@@ -306,9 +306,14 @@ export const mostrarInfoPedido = async (pedidoId) => {
         botonCerrar.textContent = 'Cerrar'
         carta.appendChild(botonCerrar)
 
-        botonCerrar.addEventListener('click', () => {
+        const cerrar = () => {
             contenedor.remove()
-        })
+            if (typeof alCerrar === 'function') {
+                alCerrar()
+            }
+        }
+
+        botonCerrar.addEventListener('click', cerrar)
 
         contenedor.classList.add('activo')
         document.body.appendChild(contenedor)
@@ -480,12 +485,25 @@ export const mostrarCajaDiasAnteriores = async (raiz = document) => {
         const historialCaja = await obtenerTodos('historialCaja')
         contenedor.replaceChildren()
 
-        if (historialCaja.length === 0) {
+        const historialOrdenado = [...historialCaja].sort((a, b) => {
+            const [diaA, mesA, anoA] = String(a.fecha).split('/').map(Number)
+            const [diaB, mesB, anoB] = String(b.fecha).split('/').map(Number)
+            const fechaA = new Date(anoA, mesA - 1, diaA).getTime()
+            const fechaB = new Date(anoB, mesB - 1, diaB).getTime()
+
+            if (fechaB !== fechaA) {
+                return fechaB - fechaA
+            }
+
+            return Number(b.id) - Number(a.id)
+        })
+
+        if (historialOrdenado.length === 0) {
             mostrarEstadoMensaje(contenedor, 'No hay registros de caja anteriores.')
             return
         }
 
-        historialCaja.forEach((dia) => {
+        historialOrdenado.forEach((dia) => {
             const carta = document.createElement('article')
             carta.classList.add('form-card')
 
@@ -521,17 +539,23 @@ export const mostrarCajaDiasAnteriores = async (raiz = document) => {
     }
 }
 
-export const listenerPedido = (raiz = document) => {
+export const listenerPedido = (raiz = document, navegar) => {
     const pedidos = raiz.querySelector('#pedidos-hoy')
     if (!pedidos) return
 
-    pedidos.addEventListener('click', async (e) => {
+    pedidos.addEventListener('click', (e) => {
         const pedidoTitulo = e.target.closest('.order-card')
 
         if (!pedidoTitulo) return
 
         const pedidoId = pedidoTitulo.dataset.id
-        await mostrarInfoPedido(pedidoId)
+
+        if (typeof navegar === 'function') {
+            navegar(`/pedidos/${pedidoId}`)
+            return
+        }
+
+        mostrarInfoPedido(pedidoId)
     })
 }
 
@@ -960,10 +984,10 @@ export const listenerLogin = (raiz = document, alEntrar) => {
     })
 }
 
-export const montarMenu = async (raiz) => {
+export const montarMenu = async (raiz, navegar) => {
     await mostrarPedidos(raiz)
     await mostrarAlertaStock(raiz)
-    listenerPedido(raiz)
+    listenerPedido(raiz, navegar)
 }
 
 export const desmontarMenu = () => {
@@ -983,14 +1007,75 @@ export const montarStock = async (raiz) => {
     listenerFiltrosStock(categorias, raiz)
 }
 
-export const montarPedidos = async (raiz) => {
+export const montarPedidos = async (raiz, { params = {}, navegar } = {}) => {
     const productos = await obtenerTodos('productos')
     mostrarPedirPronto(productos, raiz)
     await mostrarFechasPedidos(raiz)
+
+    if (params.id) {
+        await mostrarInfoPedido(params.id, {
+            alCerrar: () => {
+                if (typeof navegar === 'function') {
+                    navegar('/pedidos', { reemplazar: true })
+                }
+            }
+        })
+    }
+}
+
+export const listenerCaja = (raiz = document) => {
+    const form = raiz.querySelector('#form-caja')
+    if (!form) return
+
+    const inputTarjeta = raiz.querySelector('#input-tarjeta')
+    const inputEfectivo = raiz.querySelector('#input-efectivo')
+    const inputGastos = raiz.querySelector('#input-gastos')
+    const fechaCaja = raiz.querySelector('#fecha-caja-hoy')
+    const botonSubmit = form.querySelector('button[type="submit"]')
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault()
+
+        const tarjeta = Number(inputTarjeta.value)
+        const efectivo = Number(inputEfectivo.value)
+        const gastos = Number(inputGastos.value)
+
+        const valores = [tarjeta, efectivo, gastos]
+        const hayValorInvalido = valores.some((valor) => Number.isNaN(valor) || valor < 0)
+
+        if (hayValorInvalido) {
+            mostrarEstadoMensaje(form, 'Introduce importes válidos iguales o mayores que 0.', true)
+            return
+        }
+
+        const datosCierre = {
+            fecha: fechaCaja?.textContent.trim() ?? '',
+            tarjeta,
+            efectivo,
+            gastos
+        }
+
+        try {
+            mostrarEstadoMensaje(form, 'Guardando cierre de caja...')
+            botonSubmit.disabled = true
+
+            await crear('historialCaja', datosCierre)
+
+            limpiarEstadoMensaje(form)
+            form.reset()
+            await mostrarCajaDiasAnteriores(raiz)
+        } catch (error) {
+            console.error(error)
+            mostrarEstadoMensaje(form, 'Error al guardar el cierre de caja. Inténtalo de nuevo.', true)
+        } finally {
+            botonSubmit.disabled = false
+        }
+    })
 }
 
 export const montarCaja = async (raiz) => {
     await mostrarCajaDiasAnteriores(raiz)
+    listenerCaja(raiz)
 }
 
 export const montarPerfil = async (raiz) => {

@@ -3,12 +3,14 @@
   "version": "1.0.0",
   "description": "Documentación:",
   "main": "index.js",
+  "type": "module",
   "directories": {
     "doc": "docs"
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "api": "json-server --watch db.json"
+    "api": "json-server --watch db.json",
+    "lint": "eslint src"
   },
   "repository": {
     "type": "git",
@@ -22,6 +24,9 @@
   },
   "homepage": "https://github.com/aaron050223/Listia#readme",
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^15.15.0",
     "json-server": "^0.17.4"
   }
 }
