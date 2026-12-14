@@ -1,12 +1,20 @@
 # DECISIONES
 
-## 2026-12-13 · Hito 4 · SPA, rutas y sesión
+## 2026-12-13 · Hito 4 / Trozo 1-2 (SPA y sesión) · Enrutado por hash y back-office protegido
+
+**Decisión de la persona:** usar enrutado por hash en servidor estático; proteger todo el back-office (`#/`, `#/stock`, `#/pedidos`, `#/pedidos/:id`, `#/caja`, `#/perfil`) y dejar públicas solo `#/login` y `#/contacto`; separar `#/login` de `#/perfil` y hacer que el cierre de sesión lleve siempre a `#/login`.
 
 ### Qué te propuse y qué me pediste
 
 Te propuse convertir la app en una SPA con un enrutador propio basado en hash (`#/stock`, `#/caja`, etc.) porque la web se sirve de forma estática y así, al recargar o pegar una URL, el navegador sigue pidiendo `index.html` y la vista se mantiene sin configurar el servidor. También te propuse separar la sesión en dos niveles: `#/login` como ruta pública para entrar y el resto del back-office como rutas protegidas, de forma que el enrutador compruebe la sesión antes de montar una vista privada.
 
 Me pediste mantener la protección del back-office (menú, stock, pedidos, caja y perfil) y dejar públicas solo `#/login` y `#/contacto`. También me pediste separar login y perfil, y que al cerrar sesión se navegue siempre a `#/login`.
+
+**Ayuda de la IA:** comparó hash frente a History API para un servidor estático, localizó dónde se comprobaba la sesión en `ui.js` y propuso el diseño de la clase `Enrutador` y la carga de fragmentos desde `src/vistas/`.
+
+## 2026-12-13 · Hito 4 / Trozo 3 (detalle y caja) · Mantener el popup sincronizado con `#/pedidos/:id`
+
+**Decisión de la persona:** conservar el popup `#pedido-bimbo-popup` y sincronizarlo con la ruta `#/pedidos/:id` en lugar de sustituirlo por una vista de detalle separada.
 
 ### Qué decidí cambiar yo y por qué
 
@@ -16,7 +24,9 @@ Lo hice así para no perder funcionalidad obligatoria de hitos anteriores. El po
 
 También mantuve el formulario de contacto como vista pública, pero oculté el bloque de mensajes enviados cuando no hay sesión, porque esos mensajes contienen datos personales y acciones de borrado.
 
-### Orientación a objetos en la clase `Enrutador`
+**Ayuda de la IA:** detectó el conflicto entre el requisito de ruta de detalle y el popup ya existente, propuso sincronizar URL/popup con `replace` al cerrar y verificó la conexión del guardado de caja con la API.
+
+## Características de orientación a objetos en la clase `Enrutador`
 
 La clase `Enrutador` (`src/js/enrutador.js`) aplica varias características de orientación a objetos de JavaScript:
 
