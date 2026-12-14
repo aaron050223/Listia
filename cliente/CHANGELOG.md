@@ -45,3 +45,14 @@ Considero que cada una de las piezas requieren una prioridad **Alta** ya que se 
 | **Realizado** | **Alta** | **Gestión de sesión en `sessionStorage` y cabecera dinámica** | Persistencia del usuario activo en `sessionStorage`, actualización en tiempo real de la barra lateral con botón de cierre de sesión y restricción de edición/borrado de usuarios. |
 
 Igual que en el hito 2, considero que cada una de las piezas tiene una prioridad alta ya que se exigen en la practica
+
+## Hito 4
+
+| Estado | Prioridad | Funcionalidad | Descripción |
+| --- | --- | --- | --- |
+| **Realizado** | **Alta** | **Enrutador propio por hash (`enrutador.js`)** | Clase `Enrutador` que interpreta rutas `#/...`, resuelve parámetros (`/pedidos/:id`), gestiona `hashchange` y mantiene la vista al recargar o pegar la URL. |
+| **Realizado** | **Alta** | **Carga dinámica de vistas en `#app`** | Un único `index.html` con shell (`aside` + `<main id="app">`) que carga fragmentos HTML desde `src/vistas/` y ejecuta el montaje de cada pantalla. |
+| **Realizado** | **Alta** | **Protección de rutas con sesión y `#/login`** | Las vistas privadas redirigen a `#/login?destino=...` si no hay `usuarioActivo` en `sessionStorage`; el login redirige al destino y el cierre de sesión vuelve siempre a `#/login`. |
+| **Realizado** | **Alta** | **Detalle de pedido sincronizado con `#/pedidos/:id`** | El popup `#pedido-bimbo-popup` se conserva y se abre automáticamente al entrar/recargar en `#/pedidos/:id`; al cerrarlo la URL vuelve a `#/pedidos`. |
+| **Realizado** | **Alta** | **Guardado real del cierre de caja en API** | El formulario de caja valida importes, crea el registro con `POST /historialCaja` mediante `almacen.js` y recarga el historial en orden descendente. |
+| **Realizado** | **Alta** | **Configuración de ESLint** | Configuración de ESLint para `src/` y script `npm run lint` en `package.json` para revisar el código del proyecto. |

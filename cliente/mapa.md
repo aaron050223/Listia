@@ -52,3 +52,25 @@
 
 3. **Contacto (`contacto.html`)**
 * **Ayuda cargada desde fichero de texto:** Lectura asíncrona de `ayuda.txt` con `fetch` y `response.text()`.
+
+## Hito 4
+
+1. **Shell SPA (`index.html` + `src/vistas/`)**
+* **Página única:** `index.html` queda como shell con la barra lateral y `<main id="app">`; el contenido de cada pantalla se carga como fragmento HTML desde `src/vistas/`.
+* **Navegación sin recarga:** El enrutador por hash cambia de vista al pulsar el menú o enlaces internos, actualiza la sección activa y mantiene la pantalla al recargar o pegar la URL.
+
+2. **Inicio de sesión (`#/login`)**
+* **Nueva pantalla de acceso:** Formulario de login separado de perfil para entrar con nombre y correo.
+* **Redirección por sesión:** Si una ruta privada se abre sin sesión, redirige a `#/login?destino=...`; al iniciar sesión vuelve a la ruta solicitada. La ruta de login es solo para invitados.
+
+3. **Pedidos (`#/pedidos` y `#/pedidos/:id`)**
+* **Detalle sincronizado con URL:** Se mantiene el popup `#pedido-bimbo-popup`; al pulsar un pedido navega a `#/pedidos/:id` y al entrar/recargar con ese ID se abre automáticamente.
+* **Cierre del detalle:** Al cerrar el popup, la URL vuelve a `#/pedidos` sin romper la navegación.
+
+4. **Caja (`#/caja`)**
+* **Guardado real del cierre:** El formulario de cierre diario valida los importes y guarda el registro en la API mediante `almacen.js`.
+* **Historial actualizado:** Tras guardar, el historial de días anteriores se recarga y se muestra en orden descendente (el cierre más reciente arriba).
+
+5. **Perfil (`#/perfil`) y contacto (`#/contacto`)**
+* **Back-office protegido:** Las vistas internas requieren sesión; `#/perfil` queda centrada en la gestión de usuarios.
+* **Contacto público con control de sesión:** El formulario de contacto sigue siendo público, pero el bloque de mensajes enviados solo se muestra cuando hay sesión iniciada.
