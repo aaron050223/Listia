@@ -344,5 +344,31 @@
             "fechaNacimiento": "2002-11-02",
             "terminos": true
         }
+    ],
+    "seccionesMenu": [
+        {
+            "seccionNombre": "Menú Principal",
+            "ruta": "#/"
+        },
+        {
+            "seccionNombre": "Stock",
+            "ruta": "#/stock"
+        },
+        {
+            "seccionNombre": "Pedidos",
+            "ruta": "#/pedidos"
+        },
+        {
+            "seccionNombre": "Caja",
+            "ruta": "#/caja"
+        },
+        {
+            "seccionNombre": "Perfil de usuario",
+            "ruta": "#/perfil"
+        },
+        {
+            "seccionNombre": "Contacto",
+            "ruta": "#/contacto"
+        }
     ]
 }
